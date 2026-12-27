@@ -83,6 +83,34 @@ def palace_sign(longitude, ancient, frame):
     return branch, edge * 360 / CIRCLE
 
 
+def palace_span(sign, jd, frame):
+    """Where a branch palace starts and ends, in 古度 from 箕."""
+    if frame == '回归':
+        first = ((10 - B.index(sign)) % 12) * 30
+        return to_ancient(first, jd), to_ancient(first + 30, jd)
+    at = lambda b: mansion_start(CUSPS[b][0]) + CUSPS[b][1]
+    starts = sorted(at(b) for b in CUSPS)
+    begin = at(sign)
+    return begin, starts[(starts.index(begin) + 1) % 12]
+
+
+def life_degree(sun, sun_sign, life_sign, jd, frame):
+    """《张果星宗》一: the life degree sits in its palace where the Sun sits in the Sun's.
+
+    Palaces differ in width, so counting from either edge can disagree; both are kept then."""
+    s0, s1 = palace_span(sun_sign, jd, frame)
+    l0, l1 = palace_span(life_sign, jd, frame)
+    before, after = (sun - s0) % CIRCLE, (s1 - sun) % CIRCLE
+    found = []
+    for inside, point in ((before, l0 + before), (after, l1 - after)):
+        if inside > (l1 - l0) % CIRCLE:
+            continue
+        name, degree = mansion(point % CIRCLE)
+        if not any(x['宿'] == name for x in found):
+            found.append(dict(宿=name, 入宿=round(degree, 2), 度主=MANSION_RULERS[name]))
+    return found
+
+
 def nodes(jd):
     """Mean ascending node and mean apogee of the Moon, tropical degrees of date."""
     t = (jd - 2451545.0) / 36525
@@ -120,8 +148,9 @@ def chart(utc, hour_branch, frame='授时'):
     houses = {B[(life - i) % 12]: name for i, name in enumerate(PALACES)}
     for body in bodies.values():
         body['事宫'] = houses[body['宫']]
+    degree = life_degree(to_ancient(longitudes['太阳'], jd), sun['宫'], B[life], jd, frame)
     return dict(时支=hour_branch, 取法=frame, 命宫=B[life], 命主=RULERS[B[life]], 身宫=moon['宫'],
-                身宫主=RULERS[moon['宫']], 身度主=MANSION_RULERS[moon['宿']],
+                身宫主=RULERS[moon['宫']], 身度主=MANSION_RULERS[moon['宿']], 命度=degree,
                 十二宫={name: branch for branch, name in houses.items()}, 星=bodies)
 
 
@@ -151,16 +180,18 @@ def render(out):
     if '钟表时辰命宫' in out:
         lines.append(f"钟表时辰不同，那样命宫在{out['钟表时辰命宫']}。")
     lines += ['', '“落在”一栏只是那一格的传统名称，不表示吉凶；例如落疾厄宫不等于会生病。']
-    lines += ['', f"命宫 {out['命宫']}（宫主{out['命主']}），身宫 {out['身宫']}（宫主{out['身宫主']}，身度主{out['身度主']}）。命度及命度主未算。", '',
+    degrees = '，或 '.join(f"{d['宿']} {d['入宿']:.1f} 度（度主{d['度主']}）" for d in out['命度'])
+    lines += ['', f"命度：{degrees or '两宫宽窄不同，定不下来'}。"]
+    lines += ['', f"命宫 {out['命宫']}（宫主{out['命主']}），身宫 {out['身宫']}（宫主{out['身宫主']}，身度主{out['身度主']}）。", '',
               '|星|宫|宿度（古度）|落在|', '|---|---|---|---|']
     near = []
     for name, body in out['星'].items():
         shown = SHOWN.get(name, name)
         lines.append(f"|{shown}|{body['宫']}|{body['宿']} {body['入宿']:.2f}|{body['事宫']}宫|")
-        if body['离宫界'] < 0.5:
+        if body['离宫界'] < 1:
             near.append(shown)
     if near:
-        lines += ['', f"{'、'.join(near)}离宫界不到半度，换一种宿表或历元可能落到隔壁。"]
+        lines += ['', f"{'、'.join(near)}离宫界不到 1 度。本版宿度和实际恒星相比有不到 1 度的出入，换历元或宿表可能落到隔壁。"]
     return '\n'.join(lines)
 
 

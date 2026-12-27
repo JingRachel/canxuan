@@ -54,6 +54,19 @@ class QiZheng(unittest.TestCase):
             self.assertAlmostEqual(gap(out['星']['罗睺']['黄经'], out['星']['计都']['黄经']), 180, places=2)
         self.assertEqual(qizheng.chart(utc, '卯', '回归')['星']['太阳']['宫'], '子')
 
+    def test_life_degree_examples_from_the_book(self):
+        # 《张果星宗》一: Sun at 虚 6 gives 星 5; Sun at 女 3 gives 柳 4 (子 to 午).
+        jd = qizheng.EPOCH_JD
+        for mansion, degree, expected in (('虚', 6, ('星', 5)), ('女', 3, ('柳', 4))):
+            found = qizheng.life_degree(qizheng.mansion_start(mansion) + degree, '子', '午', jd, '授时')
+            self.assertEqual((found[0]['宿'], int(found[0]['入宿'])), expected)
+
+    def test_mansions_sit_near_their_stars(self):
+        # Approximate polar longitudes at 1281 of 角, 房, 斗, 奎, 井 determinative stars.
+        jd = qizheng.EPOCH_JD
+        for name, star in (('角', 193.3), ('房', 232.4), ('斗', 269.9), ('奎', 2.4), ('井', 84.8)):
+            self.assertLess(gap(qizheng.to_longitude(qizheng.mansion_start(name), jd), star), 1.5, name)
+
     def test_report_gives_no_reading(self):
         text = qizheng.render(qizheng.compute('2001-01-20T08:30', 'Asia/Shanghai', longitude_east=104.07))
         for part in ('不带解读', '试验版', '紫气', '太阳时'):
