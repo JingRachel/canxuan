@@ -1,0 +1,178 @@
+"""七政四余 natal placements. Positions only: no readings, no prediction. No network."""
+import json
+import sys
+from datetime import datetime, timedelta, timezone
+
+import planets
+import solar_clocks
+from calendar_core import TimeInputError, instant, resolve_zone
+from input_guard import unique_pairs
+from pillars import BRANCHES as B
+
+# 《元史》卷五十四「黄道宿度」, 古度 (365.2575 to the circle), counted from 箕.
+WIDTHS = (('箕', 9.59), ('斗', 23.47), ('牛', 6.90), ('女', 11.12), ('虚', 9.0075), ('危', 15.95),
+          ('室', 18.32), ('壁', 9.34), ('奎', 17.87), ('娄', 12.36), ('胃', 15.81), ('昴', 11.08),
+          ('毕', 16.50), ('觜', 0.05), ('参', 10.28), ('井', 31.03), ('鬼', 2.11), ('柳', 13.00),
+          ('星', 6.31), ('张', 17.79), ('翼', 20.09), ('轸', 18.75), ('角', 12.87), ('亢', 9.56),
+          ('氐', 16.40), ('房', 5.48), ('心', 6.27), ('尾', 17.95))
+CIRCLE = 365.2575
+# Same source, 「黄道十二次宿度」: where each branch palace begins.
+CUSPS = dict(亥=('危', 12.6491), 戌=('奎', 1.7363), 酉=('胃', 3.7456), 申=('毕', 6.8805),
+             未=('井', 8.3494), 午=('柳', 3.8680), 巳=('张', 15.2606), 辰=('轸', 10.0797),
+             卯=('氐', 1.1452), 寅=('尾', 3.0115), 丑=('斗', 3.7685), 子=('女', 2.0638))
+# Winter solstice of the 授时 epoch, from a modern reconstruction (not stated in 《元史》 this way).
+SOLSTICE_AT_EPOCH = 9.2217
+EPOCH_JD = 2188925.23667
+QI_OFFSET, QI_PERIOD = 1256.5224, 10227.1792
+PALACES = '命 财帛 兄弟 田宅 男女 奴仆 妻妾 疾厄 迁移 官禄 福德 相貌'.split()
+RULERS = dict(子='土', 丑='土', 寅='木', 亥='木', 卯='火', 戌='火', 辰='金', 酉='金', 巳='水', 申='水', 午='日', 未='月')
+MANSION_RULERS = {**{s: '木' for s in '角斗奎井'}, **{s: '金' for s in '亢牛娄鬼'}, **{s: '土' for s in '氐女胃柳'},
+                  **{s: '日' for s in '房虚昴星'}, **{s: '月' for s in '心危毕张'}, **{s: '火' for s in '尾室觜翼'},
+                  **{s: '水' for s in '箕壁参轸'}}
+ORDER = ('太阳', '月球', '水星', '金星', '火星', '木星', '土星', '紫气', '月孛', '罗睺', '计都')
+SHOWN = dict(太阳='日', 月球='月')
+FRAMES = ('授时', '回归')
+
+
+def mansion_start(name):
+    total = 0.0
+    for mansion, width in WIDTHS:
+        if mansion == name:
+            return total
+        total += width
+    raise ValueError()
+
+
+def julian_day(utc):
+    return 2440587.5 + (utc - datetime(1970, 1, 1, tzinfo=timezone.utc)).total_seconds() / 86400
+
+
+def precession(jd):
+    t = (jd - 2451545.0) / 36525
+    return (5028.796195 * t + 1.1054348 * t * t) / 3600
+
+
+def to_ancient(longitude, jd):
+    """Tropical longitude of date to 古度 from the start of 箕, against the 1281 stars."""
+    moved = precession(jd) - precession(EPOCH_JD)
+    return ((longitude - 270 - moved) * CIRCLE / 360 + SOLSTICE_AT_EPOCH) % CIRCLE
+
+
+def to_longitude(ancient, jd):
+    moved = precession(jd) - precession(EPOCH_JD)
+    return ((ancient - SOLSTICE_AT_EPOCH) * 360 / CIRCLE + 270 + moved) % 360
+
+
+def mansion(ancient):
+    total = 0.0
+    for name, width in WIDTHS:
+        if ancient < total + width:
+            return name, ancient - total
+        total += width
+    return WIDTHS[-1][0], WIDTHS[-1][1]
+
+
+def palace_sign(longitude, ancient, frame):
+    """Branch palace of a point, and its distance to the nearer edge in degrees."""
+    if frame == '回归':
+        step, inside = divmod(longitude, 30)
+        return B[(10 - int(step)) % 12], min(inside, 30 - inside)
+    starts = sorted((mansion_start(m) + d, branch) for branch, (m, d) in CUSPS.items())
+    branch = next((b for at, b in reversed(starts) if ancient >= at), starts[-1][1])
+    edge = min(min(abs(ancient - at), CIRCLE - abs(ancient - at)) for at, _ in starts)
+    return branch, edge * 360 / CIRCLE
+
+
+def nodes(jd):
+    """Mean ascending node and mean apogee of the Moon, tropical degrees of date."""
+    t = (jd - 2451545.0) / 36525
+    node = 125.0445479 - 1934.1362891 * t + 0.0020754 * t * t
+    perigee = 83.3532465 + 4069.0137287 * t - 0.0103200 * t * t
+    return node % 360, (perigee + 180) % 360
+
+
+def four_remainders(jd):
+    node, apogee = nodes(jd)
+    qi = ((jd - EPOCH_JD + QI_OFFSET) % QI_PERIOD) * CIRCLE / QI_PERIOD
+    # 中式 convention chosen here: 计都 is the ascending node, 罗睺 opposite.
+    return {'月孛': apogee, '罗睺': (node + 180) % 360, '计都': node}, qi
+
+
+def chart(utc, hour_branch, frame='授时'):
+    if frame not in FRAMES:
+        raise TimeInputError('frame 只接受“授时”或“回归”。')
+    jd = julian_day(utc)
+    found = planets.at_utc(utc, include_sun=True)['天体']
+    longitudes = {name: found[name]['黄经'] for name in ORDER[:7]}
+    others, qi = four_remainders(jd)
+    longitudes.update(others)
+    longitudes['紫气'] = to_longitude(qi, jd)
+    bodies = {}
+    for name in ORDER:
+        longitude = longitudes[name]
+        ancient = qi if name == '紫气' else to_ancient(longitude, jd)
+        sign, edge = palace_sign(longitude, ancient, frame)
+        lodge, degree = mansion(ancient)
+        bodies[name] = dict(黄经=round(longitude, 3), 宫=sign, 宿=lodge, 入宿=round(degree, 2),
+                            离宫界=round(edge, 2))
+    sun, moon = bodies['太阳'], bodies['月球']
+    life = (B.index(sun['宫']) + 3 - B.index(hour_branch)) % 12
+    houses = {B[(life - i) % 12]: name for i, name in enumerate(PALACES)}
+    for body in bodies.values():
+        body['事宫'] = houses[body['宫']]
+    return dict(时支=hour_branch, 取法=frame, 命宫=B[life], 命主=RULERS[B[life]], 身宫=moon['宫'],
+                身宫主=RULERS[moon['宫']], 身度主=MANSION_RULERS[moon['宿']],
+                十二宫={name: branch for branch, name in houses.items()}, 星=bodies)
+
+
+def compute(local=None, zone=None, fold=None, longitude_east=None, frame='授时'):
+    utc = instant(local, zone, fold)
+    wall = utc.astimezone(resolve_zone(zone))
+    clock, note = wall, '时辰按钟表时间定；给出生地东经可改按太阳时。'
+    if longitude_east is not None:
+        solar_clocks.validate_longitude(longitude_east)
+        clock = (utc.replace(tzinfo=None) + timedelta(seconds=240 * longitude_east)
+                 + timedelta(seconds=solar_clocks.equation_seconds(utc)))
+        note = f'时辰按出生地太阳时 {clock:%H:%M} 定（钟表 {wall:%H:%M}）。'
+    hour = lambda t: B[(t.hour + 1) // 2 % 12]
+    out = chart(utc, hour(clock), frame)
+    out['时间说明'] = note
+    if hour(clock) != hour(wall):
+        out['钟表时辰命宫'] = chart(utc, hour(wall), frame)['命宫']
+    return out
+
+
+def render(out):
+    lines = ['# 七政四余本命位置（试验版）', '',
+             '只排位置，不带解读：解读所需的原文还没有收集。没有和别的排盘程序对照过。',
+             f"取法：{'授时黄道宿度与宫界（随星座，按岁差换算）' if out['取法'] == '授时' else '宫按回归黄道（春分起戌），宿度仍按授时宿表'}；"
+             '命宫用太阳过卯法；计都取升交点、罗睺相对；月孛取平远地点；紫气用辛巳元推步，天上没有对应天体。',
+             out['时间说明']]
+    if '钟表时辰命宫' in out:
+        lines.append(f"钟表时辰不同，那样命宫在{out['钟表时辰命宫']}。")
+    lines += ['', '“落在”一栏只是那一格的传统名称，不表示吉凶；例如落疾厄宫不等于会生病。']
+    lines += ['', f"命宫 {out['命宫']}（宫主{out['命主']}），身宫 {out['身宫']}（宫主{out['身宫主']}，身度主{out['身度主']}）。命度及命度主未算。", '',
+              '|星|宫|宿度（古度）|落在|', '|---|---|---|---|']
+    near = []
+    for name, body in out['星'].items():
+        shown = SHOWN.get(name, name)
+        lines.append(f"|{shown}|{body['宫']}|{body['宿']} {body['入宿']:.2f}|{body['事宫']}宫|")
+        if body['离宫界'] < 0.5:
+            near.append(shown)
+    if near:
+        lines += ['', f"{'、'.join(near)}离宫界不到半度，换一种宿表或历元可能落到隔壁。"]
+    return '\n'.join(lines)
+
+
+if __name__ == '__main__':
+    try:
+        if sys.argv[1:] not in ([], ['--report']):
+            raise ValueError()
+        out = compute(**json.load(sys.stdin, object_pairs_hook=unique_pairs))
+        print(render(out) if sys.argv[1:] else json.dumps(out, ensure_ascii=False))
+    except TimeInputError as e:
+        sys.exit(str(e))
+    except ImportError:
+        sys.exit('需要 astronomy-engine 2.1.19。安装：在技能目录运行 python3 -m pip install -r requirements.txt')
+    except (ValueError, TypeError, KeyError, OverflowError, RecursionError, OSError):
+        sys.exit('请核对 local、zone、longitude_east、frame。')

@@ -1,0 +1,33 @@
+# Deny by default. Only the skill, its license/docs and public tests are released.
+# Development records and private evaluation material stay out.
+*
+!/.gitignore
+!/README.md
+!/SOURCES.md
+!/LICENSE
+!/canxuan/
+!/canxuan/SKILL.md
+!/canxuan/LICENSE
+!/canxuan/requirements.txt
+!/canxuan/references/
+!/canxuan/references/*.md
+!/canxuan/references/ziwei_layers.json
+!/canxuan/references/ziwei_research.json
+!/canxuan/references/ziwei_combos.json
+!/canxuan/references/ziwei_brightness.json
+!/canxuan/references/ziwei_traits.json
+!/canxuan/references/ziwei_palaces.json
+!/canxuan/references/accuracy_research.md
+!/canxuan/scripts/
+!/canxuan/scripts/*.py
+!/tests/
+!/tests/test_pillars.py
+!/tests/test_core.py
+!/tests/test_bazi.py
+!/tests/test_solar_clocks.py
+!/tests/test_release_cli.py
+!/tests/test_dst.py
+!/tests/test_ziwei_reading.py
+!/tests/test_relations.py
+!/tests/test_qizheng.py
+!/tests/test_period_notes.py

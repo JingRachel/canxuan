@@ -1,0 +1,64 @@
+import sys
+import unittest
+from datetime import datetime, timezone
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'canxuan' / 'scripts'))
+import qizheng
+
+
+def gap(a, b):
+    return abs((a - b + 180) % 360 - 180)
+
+
+class QiZheng(unittest.TestCase):
+    def test_mansion_table_closes_the_circle(self):
+        self.assertEqual(len(qizheng.WIDTHS), 28)
+        self.assertAlmostEqual(sum(w for _, w in qizheng.WIDTHS), qizheng.CIRCLE, places=4)
+
+    def test_twelve_palace_cusps_are_symmetric(self):
+        # Equal on the equator, so unequal on the ecliptic but matching across the circle.
+        starts = sorted(qizheng.mansion_start(m) + d for m, d in qizheng.CUSPS.values())
+        gaps = [b - a for a, b in zip(starts, starts[1:] + [starts[0] + qizheng.CIRCLE])]
+        for near, far in zip(gaps[:6], gaps[6:]):
+            self.assertAlmostEqual(near, far, delta=0.02)
+        self.assertTrue(all(28 < gap < 33 for gap in gaps))
+
+    def test_ziqi_epoch_agrees_with_the_ming_history(self):
+        # 《明史》 gives 8194.9623 for the 1384 epoch, 103 授时 years later.
+        later = (qizheng.QI_OFFSET + 103 * 365.2425) % qizheng.QI_PERIOD
+        self.assertAlmostEqual(later, 8194.9623, places=3)
+
+    def test_mean_node_and_apogee_against_the_ephemeris(self):
+        import astronomy
+        start = astronomy.Time.Make(2001, 1, 1, 0, 0, 0)
+        event = astronomy.SearchMoonNode(start)
+        if event.kind != astronomy.NodeEventKind.Ascending:
+            event = astronomy.NextMoonNode(event)
+        jd = event.time.ut + 2451545.0
+        moon = astronomy.EclipticGeoMoon(event.time).lon
+        self.assertLess(gap(qizheng.nodes(jd)[0], moon), 3)
+        apsis = astronomy.SearchLunarApsis(start)
+        if apsis.kind != astronomy.ApsisKind.Apocenter:
+            apsis = astronomy.NextLunarApsis(apsis)
+        jd = apsis.time.ut + 2451545.0
+        self.assertLess(gap(qizheng.nodes(jd)[1], astronomy.EclipticGeoMoon(apsis.time).lon), 31)
+
+    def test_life_palace_and_frames(self):
+        utc = datetime(2001, 1, 20, 0, 30, tzinfo=timezone.utc)
+        for frame in qizheng.FRAMES:
+            out = qizheng.chart(utc, '卯', frame)
+            # Born in the 卯 hour, the life palace is where the Sun is.
+            self.assertEqual(out['命宫'], out['星']['太阳']['宫'])
+            self.assertEqual(len(set(out['十二宫'].values())), 12)
+            self.assertAlmostEqual(gap(out['星']['罗睺']['黄经'], out['星']['计都']['黄经']), 180, places=2)
+        self.assertEqual(qizheng.chart(utc, '卯', '回归')['星']['太阳']['宫'], '子')
+
+    def test_report_gives_no_reading(self):
+        text = qizheng.render(qizheng.compute('2001-01-20T08:30', 'Asia/Shanghai', longitude_east=104.07))
+        for part in ('不带解读', '试验版', '紫气', '太阳时'):
+            self.assertIn(part, text)
+
+
+if __name__ == '__main__':
+    unittest.main()
