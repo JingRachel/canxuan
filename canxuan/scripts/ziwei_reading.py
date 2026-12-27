@@ -2,6 +2,8 @@
 import json
 from pathlib import Path
 
+import ziwei_why
+
 SOURCE = ('《紫微斗数全书》卷一“诸星问答论”，部分辅煞短引出自卷二（明代，公版；维基文库录本；与明刊七卷本的卷次、篇名有出入，引文未与刻本逐字校对）：'
           'https://zh.wikisource.org/zh-hant/紫微斗數全書/全覽')
 
@@ -360,6 +362,7 @@ def read(chart, gender=None):
     views = [gender + '命'] if gender else ['男命', '女命']
     out['合参'] = {'命宫': combined(chart, '命', views), '夫妻宫': combined(chart, '夫妻', views)}
     out['三层'] = layers(palaces, gender)
+    out['推理'] = [ziwei_why.explain(chart, name, around(chart, name), brightness) for name in ORDER]
     return out
 
 
@@ -379,6 +382,7 @@ def around_lines(table):
 
 def lines(reading, originals=False):
     out = person_lines(reading, originals) + ['']
+    out += ziwei_why.lines(reading['推理']) + ['']
     out += ['### 解读', '', reading['性质'], '出处：' + reading['来源'], '']
     for r in reading['命宫']:
         out.append(f"- 命宫 **{r['星']}**：" + quoted(r['原文'], r['白话'], originals))

@@ -17,6 +17,7 @@
 !/canxuan/references/ziwei_brightness.json
 !/canxuan/references/ziwei_traits.json
 !/canxuan/references/ziwei_palaces.json
+!/canxuan/references/ziwei_why.json
 !/canxuan/references/accuracy_research.md
 !/canxuan/scripts/
 !/canxuan/scripts/*.py
@@ -41,3 +42,4 @@
 !/canxuan/references/xingpan.json
 !/canxuan/references/meihua.json
 !/canxuan/references/qizheng_basis.json
+!/tests/test_ziwei_why.py
