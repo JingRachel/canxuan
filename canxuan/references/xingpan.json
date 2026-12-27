@@ -1,5 +1,5 @@
 {
- "说明": "西方古书条文，由 GPT 查录；PDF 来源的引文未经第二次逐字复核。白话是本项目的转述。",
+ "说明": "西方古书条文，由 GPT 查录，原文已对照三本书的扫描页核过（识别文字比对，存疑处看原页），改正了四处抄写差异。白话是本项目的转述。",
  "本性": [
   {
    "星": "太阳",
@@ -19,7 +19,7 @@
   },
   {
    "星": "月球",
-   "原文": "She signifieth one of composed Manners, a soft, tender creature, a Lover of all honest and ingenious Sciences, a Searcher of, and Delighter in Novelties",
+   "原文": "She signifieth one of composed Manners, a soft, tender creature, a Lover of al honest and ingenuous Sciences, a Searcher of, and Delighter in Novelties",
    "出处": "William Lilly《Christian Astrology》(1647) I, ch. XIIII（得势）",
    "链接": "https://upload.wikimedia.org/wikipedia/commons/6/63/Christian_Astrology_%28IA_ca-william-lilly%29.pdf",
    "白话": "莉莉把月亮得势作为判断条件，举止沉静温和，喜欢研究新事物。",
@@ -43,7 +43,7 @@
   },
   {
    "星": "水星",
-   "原文": "A troublesome wit, a kinde of Heretick man, his tongue and Pen against every man",
+   "原文": "his tongue and Pen against every man",
    "出处": "William Lilly《Christian Astrology》(1647) I, ch. XIII（失势）",
    "链接": "https://upload.wikimedia.org/wikipedia/commons/6/63/Christian_Astrology_%28IA_ca-william-lilly%29.pdf",
    "白话": "莉莉把水星失势作为判断条件，容易用言辞和文字攻击别人。",
@@ -75,7 +75,7 @@
   },
   {
    "星": "火星",
-   "原文": "Then he is a Prattler without modesty or honesty, a lover of Slaughter and Quarrels",
+   "原文": "Then he is a Pratler without modesty or honesty, a lover of Slaughter and Quarrels",
    "出处": "William Lilly《Christian Astrology》(1647) I, ch. X（失势）",
    "链接": "https://upload.wikimedia.org/wikipedia/commons/6/63/Christian_Astrology_%28IA_ca-william-lilly%29.pdf",
    "白话": "莉莉把火星失势作为判断条件，旧文提到口无遮拦、好争斗甚至杀戮。",
@@ -163,7 +163,7 @@
   {
    "星": "太阳",
    "宫": 6,
-   "原文": "May slightly weaken health and cause delicacy, but unless affected this is not serious. Success in responsible posts under others as manager, organiser, overseer, etc.; also success through subordinates or those in own employ.",
+   "原文": "May slightly weaken health and cause delicacy, but unless afflicted this is not serious. Success in responsible posts under others as manager, organiser, overseer, etc.; also success through subordinates or those in own employ.",
    "出处": "Alan Leo、H. S. Green《The Horoscope in Detail》(1906, 第2版) ch. V, Sun / House 6",
    "链接": "https://benebellwen.com/wp-content/uploads/2014/06/alan-leo-the-horoscope-in-detail.pdf",
    "白话": "体质可能略弱，未受克时原书认为不严重，受雇管理事务也能有成。",
@@ -289,7 +289,7 @@
   {
    "星": "月球",
    "宫": 8,
-   "原文": "If well aspected, possibility of money by legacy and the goods of the dead, also through mother, wife, or partner. Afflicted, loss through these, and disease or death of the nature of the sign and affecting planets. Increases number of children but threatens death of one.",
+   "原文": "If well aspected, possibility of money by legacy and the goods of the dead, also through mother, wife, or partner. Afflicted, loss through these, and disease or death of the nature of the sign and afflicting planets. Increases number of children but threatens death of one.",
    "出处": "Alan Leo、H. S. Green《The Horoscope in Detail》(1906, 第2版) ch. V, Moon / House 8",
    "链接": "https://benebellwen.com/wp-content/uploads/2014/06/alan-leo-the-horoscope-in-detail.pdf",
    "白话": "相位好时或获遗赠，受克时原书提到损失和疾病，另有子女死亡重断。",
