@@ -10,6 +10,7 @@ stdin is one JSON object:
 import json
 import sys
 import school_why
+from reasons import why
 from importlib.metadata import version
 from pathlib import Path
 
@@ -152,7 +153,7 @@ def render(out):
     lines += ['', '## 断语', '', '《梅花易数》的旧说法，不是对结果的保证。']
     for row in out['断语']:
         say = '重话（讲清依据，提一句风险和可做的事，不当预言）' if row['重话'] else row['白话'].rstrip('。')
-        lines.append(f"- {row['位']}，{row['类']}：{say}（「{row['原文']}」{row['出处']}）")
+        lines.append(f"- {row['位']}，{row['类']}：{say}（「{row['原文']}」{row['出处']}）" + why(row['原文']))
     return '\n'.join(lines)
 
 

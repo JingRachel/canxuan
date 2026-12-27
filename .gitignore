@@ -18,6 +18,7 @@
 !/canxuan/references/ziwei_traits.json
 !/canxuan/references/ziwei_palaces.json
 !/canxuan/references/ziwei_why.json
+!/canxuan/references/reasons.json
 !/canxuan/references/accuracy_research.md
 !/canxuan/scripts/
 !/canxuan/scripts/*.py
@@ -45,3 +46,4 @@
 !/tests/test_ziwei_why.py
 !/tests/test_bazi_why.py
 !/tests/test_school_why.py
+!/tests/test_reasons.py

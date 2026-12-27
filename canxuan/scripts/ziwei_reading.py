@@ -3,6 +3,7 @@ import json
 from pathlib import Path
 
 import ziwei_why
+from reasons import why
 
 SOURCE = ('《紫微斗数全书》卷一“诸星问答论”，部分辅煞短引出自卷二（明代，公版；维基文库录本；与明刊七卷本的卷次、篇名有出入，引文未与刻本逐字校对）：'
           'https://zh.wikisource.org/zh-hant/紫微斗數全書/全覽')
@@ -223,7 +224,7 @@ def trait_lines(rows, originals=False):
         out.append(f"- 本宫没有主星，以下借对面{rows[0]['借自']}宫的星来看，把握更小。")
     for r in rows:
         quote = f"（原话见{r['出处']}：“{r['原文']}”）" if originals else ''
-        out.append(f"- {r['说你']}（{r['星']}）{quote}")
+        out.append(f"- {r['说你']}（{r['星']}）{quote}" + why(r['原文']))
     return out
 
 
@@ -281,7 +282,7 @@ def palace_verses(chart, name):
                     or '支' in need and branch not in need['支']
                     or need.get('独守') and len(stars) != 1):
                 continue
-            hits.append(dict(星=star, 借自=borrowed, **{k: v for k, v in rule.items() if k != '匹配'}))
+            hits.append(dict(星=star, 借自=borrowed, 位置=f'{name}/{star}', **{k: v for k, v in rule.items() if k != '匹配'}))
     return hits
 
 
@@ -296,11 +297,11 @@ def verse_lines(rows, originals=False):
         quote = f"（{r['出处']}：“{r['原文']}”）" if originals else ''
         if r.get('只随原文'):
             # The draft carries the wording so the answer can draw its theme; no translation of it.
-            out.append(f"- 重话，提一句风险和可做的事，不当预言（{r['星']}，{r['条件']}）：“{r['原文']}”{r['出处']}")
+            out.append(f"- 重话，提一句风险和可做的事，不当预言（{r['星']}，{r['条件']}）：“{r['原文']}”{r['出处']}" + why(r['原文'], r.get('位置')))
             continue
         say = r['白话']
         lead = '' if say.startswith(('书里', '书中', '原书', '旧文', '这句')) else '书里说：'
-        out.append(f"- {lead}{say}（{r['星']}，{r['条件']}）{quote}")
+        out.append(f"- {lead}{say}（{r['星']}，{r['条件']}）{quote}" + why(r['原文'], r.get('位置')))
     return out
 
 
@@ -367,7 +368,7 @@ def read(chart, gender=None):
 
 
 def quoted(quote, plain, originals):
-    return (f'“{quote}”　' if originals and quote else '') + plain
+    return (f'“{quote}”　' if originals and quote else '') + plain + (why(quote) if quote else '')
 
 
 def around_lines(table):

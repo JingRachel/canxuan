@@ -2,6 +2,7 @@
 import json
 import sys
 import school_why
+from reasons import why
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from importlib.metadata import version
@@ -400,7 +401,7 @@ def render(out):
             say = '重话（照“怎么读”拆开讲，提一句风险和可做的事，不当预言）' if row['重话'] else row['白话'].rstrip('。')
             if row['附带条件']:
                 say += '；原句还带别的条件，合不合要看原文'
-            lines.append(f"- {say}（{row['星']}：「{row['原文'].replace(chr(12288), '，')}」{row['出处']}）")
+            lines.append(f"- {say}（{row['星']}：「{row['原文'].replace(chr(12288), '，')}」{row['出处']}）" + why(row['原文']))
     return '\n'.join(lines)
 
 

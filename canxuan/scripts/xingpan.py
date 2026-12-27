@@ -5,6 +5,7 @@ Input on stdin:
 Without a birth time or place there is no ascendant and no houses, so both are required.
 """
 import school_why
+from reasons import why
 from itertools import combinations
 import json
 from pathlib import Path
@@ -96,8 +97,8 @@ def linked(name, out):
 def said(row):
     quote = f"（{row['出处']}：“{row['原文']}”）"
     if row['重话']:
-        return '重话（讲清依据，提一句风险和可做的事，不当预言）' + quote
-    return row['白话'].rstrip('。') + quote
+        return '重话（讲清依据，提一句风险和可做的事，不当预言）' + quote + why(row['原文'])
+    return row['白话'].rstrip('。') + quote + why(row['原文'])
 
 
 def quotations(out):
