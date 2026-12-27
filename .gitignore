@@ -36,5 +36,7 @@
 !/canxuan/scripts/meihua.py
 !/canxuan/references/zhouyi.json
 !/tests/test_meihua.py
+!/tests/test_xingpan.py
+!/canxuan/scripts/xingpan.py
 !/canxuan/references/meihua.json
 !/canxuan/references/qizheng_basis.json
