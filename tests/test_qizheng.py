@@ -1,5 +1,6 @@
 import sys
 import json
+import re
 import unittest
 from datetime import datetime, timezone
 from pathlib import Path
@@ -87,10 +88,10 @@ class QiZheng(unittest.TestCase):
         for row in rows:
             self.assertIn(row['宫'].removesuffix('宫'), qizheng.PALACES)
             self.assertTrue(row['原文'] and row['链接'].startswith('https://zh.wikisource.org/'))
-            self.assertIn(row['条件'].split('在')[0], known)
+            self.assertIn(re.split('守照|照|在', row['条件'])[0], known)
         fire = dict(宫='寅', 事宫='命')
-        chart = dict(时支='午', 星={'火星': fire, '月球': dict(宫='寅', 事宫='命')})
-        for condition, want in (('火星在命宫', True), ('火星在寅宫', True), ('火星在官禄宫', False),
+        chart = dict(时支='午', 十二宫=dict(命='寅', 妻妾='申'), 星={'火星': fire, '月球': dict(宫='寅', 事宫='命')})
+        for condition, want in (('火星在命宫', True), ('火星守照命宫', True), ('火星照命宫', False), ('火星照妻妾宫', True), ('火星在寅宫', True), ('火星在官禄宫', False),
                                 ('火星与太阴同宫', True), ('昼生', True), ('夜生', False), ('无法判断', False)):
             self.assertEqual(qizheng.holds(condition, chart), want, condition)
 

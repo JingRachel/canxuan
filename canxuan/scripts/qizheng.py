@@ -200,6 +200,14 @@ def holds(condition, out):
             a, b = (named(x) for x in part[:-2].split('与'))
             if not a or not b or a['宫'] != b['宫']:
                 return False
+        elif '守照' in part or ('照' in part and part.endswith('宫')):
+            # 「照」: from the opposite or a trine palace; 「守照」 also counts the palace itself.
+            star, place = part[:-1].split('守照' if '守照' in part else '照')
+            body = named(star)
+            branch = out['十二宫'].get(place)
+            steps = (0, 4, 6, 8) if '守照' in part else (4, 6, 8)
+            if not body or not branch or (B.index(body['宫']) - B.index(branch)) % 12 not in steps:
+                return False
         elif '在' in part and part.endswith('宫'):
             star, place = part[:-1].split('在')
             body = named(star)
@@ -377,6 +385,8 @@ def render(out):
         lines.append(f"宫主：{described(item['宫主'], out)}，在{item['宫主所在']}宫。")
         for row in item['条文']:
             say = '这句是旧时的重话，只照录' if row['重话'] else row['白话']
+            if row['附带条件']:
+                say += '；原句还带别的条件，合不合要看原文'
             lines.append(f"- {say}（{row['星']}：「{row['原文'].replace(chr(12288), '，')}」{row['出处']}）")
     return '\n'.join(lines)
 
