@@ -343,14 +343,18 @@ def render(out):
     ruler = out['量天尺命度']
     lines += ['', f"命度：{degrees or '两宫宽窄不同，定不下来'}。"
               f"另一种量法（量天尺，按赤道宿宽复原，360 制）：{ruler['宿']} {ruler['入宿']:.1f} 度（度主{ruler['度主']}）。"
-              '书里没有载尺上各宿的宽度，两种并列。']
+              '书里没有载尺上各宿的宽度，两种并列。'
+              + ('前一种从宫的两头数会落到两个宿，所以有两个值，度主也两说并看。' if len(out['命度']) > 1 else '')]
     day, found = lords(out)
     lines += ['', '## 主线：命与身', '',
               f"{'昼生' if day else '夜生'}（按时辰粗分）。书里说「{'晝生看命度主' if day else '夜生看身度主'}」。", '']
     for title, name in found:
         body = out['星'][name]
         seen = around(body['宫'], out)
-        lit = '；'.join(f"{how}{'、'.join(described(n, out) for n in stars)}" for how, stars in seen.items() if how in ('对照', '三合照'))
+        near_by = [n for n in ORDER if n != name and out['星'][n]['宫'] == body['宫']]
+        if near_by:
+            seen = {'同宫': near_by, **seen}
+        lit = '；'.join(f"{how}{'、'.join(described(n, out) for n in stars)}" for how, stars in seen.items() if how in ('同宫', '对照', '三合照'))
         lines.append(f"- {title}：{described(name, out)}，在{body['事宫']}宫" + (f"；{lit}" if lit else '') + '。')
     lines += ['', f"命宫 {out['命宫']}（宫主{out['命主']}），身宫 {out['身宫']}（宫主{out['身宫主']}，身度主{out['身度主']}）。", '',
               '|星|宫|宿度（古度）|落在|庙旺|', '|---|---|---|---|---|']
@@ -367,7 +371,7 @@ def render(out):
     for c in out['化曜']:
         body = out['星'][c['星']]
         lines.append(f"|{c['名']}|{SHOWN.get(c['星'], c['星'])}|{c['管']}|{body['事宫']}宫|")
-    lines += ['', '## 大限（虚岁）', '', '起限岁数按《星学大成》每三度一档推算；交限按整年近似，没有逐日推。', '',
+    lines += ['', '## 大限（虚岁）', '', '起限岁数按《星学大成》每三度一档推算；交限按整年近似，没有逐日推。表里首尾相同的那一岁是交限年。', '',
               '|走到|虚岁|约从哪年起|', '|---|---|---|']
     for p in out['大限']:
         lines.append(f"|{p['宫']}宫|{p['从']:g}–{p['到']:g}|{p['年份起']}|")
@@ -384,7 +388,7 @@ def render(out):
             lines.append(f"{how}：{'、'.join(described(n, out) for n in stars)}。")
         lines.append(f"宫主：{described(item['宫主'], out)}，在{item['宫主所在']}宫。")
         for row in item['条文']:
-            say = '这句是旧时的重话，只照录' if row['重话'] else row['白话']
+            say = '这句是旧时的重话，只照录' if row['重话'] else row['白话'].rstrip('。')
             if row['附带条件']:
                 say += '；原句还带别的条件，合不合要看原文'
             lines.append(f"- {say}（{row['星']}：「{row['原文'].replace(chr(12288), '，')}」{row['出处']}）")
