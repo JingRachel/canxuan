@@ -224,6 +224,9 @@ def trait_lines(rows, originals=False):
     return out
 
 
+OTHER_PALACES = ('兄弟', '子女', '疾厄', '交友', '田宅', '父母')
+
+
 def person_lines(reading, originals=False):
     out = ['### 你这个人（问“我是什么样的人”时先用这一节）', '', TRAITS['说明'], '']
     out += trait_lines(reading['性情'], originals)
@@ -247,6 +250,10 @@ def person_lines(reading, originals=False):
         if name == '财帛':
             out.append('- 这些条文讲宽裕与否，不回答能不能存下钱。')
         out.append(f'- 问问自己：{DOMAIN[name][1]}')
+    for name in OTHER_PALACES:
+        out += ['', f'### {name}（{DOMAIN[name][0]}，问到时看）', ''] + verse_lines(reading['原书'][name], originals)
+        if name == '交友':
+            out.append('- 原书这一宫说的是旧时的主仆，不能直接套到朋友或合作者身上。')
     return out
 
 
@@ -278,7 +285,8 @@ def palace_verses(chart, name):
 def verse_lines(rows, originals=False):
     shown = [r for r in rows if originals or not r.get('只随原文')]
     if not shown:
-        return ['- 原书这一宫没有和本盘对得上、可直接转述的条文。']
+        return ['- 这一宫和本盘对得上的条文都是旧时的重话，不转述；需要可以看原文。' if rows
+                else '- 原书这一宫没有和本盘对得上、可直接转述的条文。']
     out = []
     if shown[0]['借自']:
         out.append(f"- 本宫没有主星，以下借对面{shown[0]['借自']}宫的星来看，把握更小。")
