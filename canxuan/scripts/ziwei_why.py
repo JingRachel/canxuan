@@ -63,6 +63,12 @@ def explain(chart, name, around, brightness):
     return dict(宫=name, 步骤=steps, 合起来=verdict)
 
 
+def change(row):
+    """Why one 四化 does what it does: what the mark is, brought to the palace's matter."""
+    item = WHY['四化'][row['化']]
+    return f"{row['星']}本来管“{WHY['星'].get(row['星'], {}).get('核心', row['星'])}”，化{row['化']}是{item['意思']}，落到“{WHY['宫'][row['宫']]}”上，{item['推出']}。"
+
+
 def lines(parts):
     out = ['### 为什么这样看', '', WHY['说明'], '']
     out += [f"- {v['白话']}（书里：“{v['原文']}”）" for v in WHY['总则'].values()]

@@ -4,6 +4,7 @@ Input on stdin:
   {"local":"2001-09-03T13:20","zone":"Asia/Shanghai","longitude_east":116.4,"latitude":39.9}
 Without a birth time or place there is no ascendant and no houses, so both are required.
 """
+import school_why
 from itertools import combinations
 import json
 from pathlib import Path
@@ -126,6 +127,7 @@ def render(out):
     for title, name in (('命主星（代表本人怎么行动）', out['命主']), ('太阳（想成为什么样）', '太阳'), ('月亮（感受和习惯）', '月球')):
         lines.append(f"- {title}：{shown(name, out)}；{linked(name, out)}。")
     lines.append(f"- 上升点：{linked('上升', out)}。")
+    lines += [''] + school_why.western(out, HOUSES)
     lines += quotations(out)
     lines += ['', '## 十二宫', '', '|宫|主题|星座|宫内|宫主去向|', '|---|---|---|---|---|']
     for h in out['十二宫']:

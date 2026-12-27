@@ -1,6 +1,7 @@
 """七政四余 natal placements. Positions only: no readings, no prediction. No network."""
 import json
 import sys
+import school_why
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from importlib.metadata import version
@@ -367,6 +368,7 @@ def render(out):
             near.append(shown)
     if near:
         lines += ['', f"{'、'.join(near)}离宫界不到 1 度。本版宿度和实际恒星相比有不到 1 度的出入，换历元或宿表可能落到隔壁。"]
+    lines += [''] + school_why.qizheng(out, lords(out), readings(out), dignity)
     lines += ['', f"## 化曜（生年 {out['农历年']}）", '', '书里给每个出生年干配十颗星，各管一件事；这里只列对应关系。', '',
               '|化曜|星|书里说管|所在|', '|---|---|---|---|']
     for c in out['化曜']:

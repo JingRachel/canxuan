@@ -9,6 +9,7 @@ stdin is one JSON object:
 """
 import json
 import sys
+import school_why
 from importlib.metadata import version
 from pathlib import Path
 
@@ -139,6 +140,7 @@ def render(out):
              f"体卦{out['体']}（{ELEMENTS[out['体']]}，代表问事的人），用卦{out['用']}（{ELEMENTS[out['用']]}，代表所问的事）。", '',
              '|位置|卦|对体卦|', '|---|---|---|']
     lines += [f"|{r['位']}|{r['卦']}（{ELEMENTS[r['卦']]}）|{r['关系']}|" for r in out['生克']]
+    lines += [''] + school_why.meihua(out, ELEMENTS)
     lines += ['', '## 《周易》原文', '',
               f"- {main['名']}卦辞：{main['卦辞']}", f"- {main['名']}大象：{main['大象']}",
               f"- 动爻：{out['动爻辞']}", f"- 变{after['名']}卦辞：{after['卦辞']}",

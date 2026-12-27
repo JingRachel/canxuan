@@ -137,6 +137,7 @@ def render(row, years, partner=None, month_year=None):
             lines.append(f"- {m['农历月']} 月：走{m['走到']}宫；{jam[0]}化忌在{jam[1]}宫")
     if partner:
         lines += ['', '### 两张盘对照', '', '后世常见做法，不是《全书》原句；不打分，也不判合不合适。', '']
+        lines += ['看法：化禄、权、科、忌分别是“给好处、拿主意、给名分、添牵挂”；一方的年干让哪颗星起变化，那颗星在另一方盘上坐哪一宫，就是这股作用落到对方生活的哪一块。', '']
         for side in pair(row, partner):
             lines.append(f"- {side['方向']}：{landing(side['四化落点'])}。"
                          f"{side['方向'].split('对', 1)[0]}感情格的主星 {names(side['期待'])}，"

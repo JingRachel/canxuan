@@ -503,7 +503,7 @@ def focus_lines(part, describe=True):
 
 
 def change_lines(rows, prefix=''):
-    return [f"- {prefix}{r['星']}化{r['化']}落{r['宫']}宫（{r['主题']}）：通行说法是{r['白话']}。" for r in rows]
+    return [f"- {prefix}{r['星']}化{r['化']}落{r['宫']}宫（{r['主题']}）：{ziwei_why.change(r)}" for r in rows]
 
 
 def period_reading_lines(reading):
