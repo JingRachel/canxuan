@@ -26,6 +26,8 @@ PLAIN={'偏强线索':'所查方法都指向扶助一侧，可以先按偏强假
        '随口径变化':'更换判断方法会改变强弱线索，喜忌也须分开讨论',
        '缺柱待核':'柱位不全，先保留强弱分歧'}
 
+import bazi_why
+
 
 def lead(r,school,style):
     b=r['扶抑']
@@ -201,6 +203,7 @@ def render(result,school='并读',style='白话'):
     lines+=['- '+s for s in result['待核']]
     for i,r in enumerate(rows,1):
         lines+=['',f"## 盘 {i}　{r['日主']}日主",'',r['条件']+'。','']
+        lines+=bazi_why.lines({pos:v['干支'] for pos,v in r['四柱'].items()})
         if r['缺柱']:lines+=['缺'+join(r['缺柱'])+'。以下只看已知柱位，缺失信息不按零处理。','']
         lines+=[lead(r,school,style),'','|柱位|干支|天干十神|藏干与十神|','|---|---|---|---|']
         for pos in POSITIONS:
