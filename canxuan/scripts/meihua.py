@@ -117,6 +117,7 @@ def compute(method=None, local=None, zone=None, fold=None, upper=None, lower=Non
     else:
         raise TimeInputError('method 填 time（local、zone）、number（再加 number）或 gua（upper、lower、moving）。')
     out = dict(起卦=note, **derive(upper, lower, moving))
+    out['问'] = dict(人事='人事').get(ask, ask)
     text = json.loads(TEXT_FILE.read_text(encoding='utf-8'))
     found = dict(人事='人事').get(ask, ask)
     wanted = ['体用总诀'] + ([found] if found else [])
@@ -140,7 +141,7 @@ def render(out):
              f"体卦{out['体']}（{ELEMENTS[out['体']]}，代表问事的人），用卦{out['用']}（{ELEMENTS[out['用']]}，代表所问的事）。", '',
              '|位置|卦|对体卦|', '|---|---|---|']
     lines += [f"|{r['位']}|{r['卦']}（{ELEMENTS[r['卦']]}）|{r['关系']}|" for r in out['生克']]
-    lines += [''] + school_why.meihua(out, ELEMENTS)
+    lines += [''] + school_why.meihua(out, ELEMENTS, out.get('问'))
     lines += ['', '## 《周易》原文', '',
               f"- {main['名']}卦辞：{main['卦辞']}", f"- {main['名']}大象：{main['大象']}",
               f"- 动爻：{out['动爻辞']}", f"- 变{after['名']}卦辞：{after['卦辞']}",

@@ -9,9 +9,10 @@ import bazi_why
 class Why(unittest.TestCase):
     def test_each_god_is_derived_from_the_day_stem(self):
         steps = bazi_why.explain({'年柱': '辛巳', '月柱': '癸巳', '日柱': '乙亥', '时柱': '辛巳'})['步骤']
-        line = next(s for s in steps if s.startswith('年柱天干辛'))
-        for part in ('克我', '同性', '七杀'):
+        line = next(s for s in steps if s.startswith('七杀（'))
+        for part in ('年柱天干辛', '时柱天干辛', '它克我'):
             self.assertIn(part, line)
+        self.assertEqual(sum(s.startswith('伤官（') for s in steps), 1)
         self.assertTrue(any('叫冲' in s for s in steps))
 
     def test_missing_hour_and_gender_neutral(self):

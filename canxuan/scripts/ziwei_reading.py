@@ -184,7 +184,7 @@ def combined_lines(table, originals=False):
         out.append('- 三方四正的助力：' + ('、'.join(part['助力']) or '无'))
         out.append('- 三方四正的压力：' + ('、'.join(part['压力']) or '无'))
         if part['助力'] and part['压力']:
-            out.append('- 助力和压力都有，两面并存，本版不裁决哪边更重。')
+            out.append('- 助力和压力都有，两面并存；怎么粗分见“为什么这样看”。')
     return out
 
 

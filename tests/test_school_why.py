@@ -13,9 +13,10 @@ class Why(unittest.TestCase):
     def test_qizheng_names_the_relation_to_the_life_ruler(self):
         text = qizheng.render(qizheng.compute(local='2001-05-12T09:20', zone='Asia/Shanghai', longitude_east=116.4))
         self.assertIn('## 为什么这样看', text)
-        self.assertEqual(school_why.role('水', '土')[0], '难')
-        self.assertEqual(school_why.role('水', '金')[0], '恩')
-        self.assertNotIn('怒，办得成', text)
+        self.assertEqual(school_why.role('水', '土'), '难')
+        self.assertEqual(school_why.role('水', '金'), '恩')
+        self.assertNotIn('怒，有力', text)
+        self.assertEqual(school_why.angle_text('拱', '金牛', '天秤'), '角度是拱，两端星座元素不同，顺势要打折')
 
     def test_western_and_meihua_explain_before_quoting(self):
         chart = xingpan.render(xingpan.compute('2001-05-12T09:20', 'Asia/Shanghai', 116.4, 39.9))
