@@ -148,7 +148,7 @@ def render(out):
                   f"体卦{out['体']}{out['旺衰'][out['体']]}。书里说体卦宜旺，克体的卦宜衰。"]
     lines += ['', '## 断语', '', '《梅花易数》的旧说法，不是对结果的保证。']
     for row in out['断语']:
-        say = '这句是旧时的重话，只照录' if row['重话'] else row['白话'].rstrip('。')
+        say = '重话（讲清依据，提一句风险和可做的事，不当预言）' if row['重话'] else row['白话'].rstrip('。')
         lines.append(f"- {row['位']}，{row['类']}：{say}（「{row['原文']}」{row['出处']}）")
     return '\n'.join(lines)
 

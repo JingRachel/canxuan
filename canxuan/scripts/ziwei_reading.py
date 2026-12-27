@@ -284,16 +284,19 @@ def palace_verses(chart, name):
 
 
 def verse_lines(rows, originals=False):
-    shown = [r for r in rows if originals or not r.get('只随原文')]
+    shown = rows
     if not shown:
-        return ['- 这一宫和本盘对得上的条文都只适合照录原文（旧时重话，或涉及健康寿命），不转述；需要可以看原文。' if rows
-                else '- 原书这一宫没有和本盘对得上、可直接转述的条文。']
+        return ['- 原书这一宫没有和本盘对得上、可直接转述的条文。']
     out = []
     if shown[0]['借自']:
         out.append(f"- 本宫没有主星，以下借对面{shown[0]['借自']}宫的星来看，把握更小。")
     for r in shown:
         quote = f"（{r['出处']}：“{r['原文']}”）" if originals else ''
-        say = '这句只照录原文，不转述' if r.get('只随原文') else r['白话']
+        if r.get('只随原文'):
+            # The draft carries the wording so the answer can draw its theme; no translation of it.
+            out.append(f"- 重话，提一句风险和可做的事，不当预言（{r['星']}，{r['条件']}）：“{r['原文']}”{r['出处']}")
+            continue
+        say = r['白话']
         lead = '' if say.startswith(('书里', '书中', '原书', '旧文', '这句')) else '书里说：'
         out.append(f"- {lead}{say}（{r['星']}，{r['条件']}）{quote}")
     return out

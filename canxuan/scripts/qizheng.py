@@ -41,6 +41,7 @@ CHANGE_RING = '火星 月孛 木星 金星 土星 月球 水星 紫气 计都 �
 CHANGE_PALACES = '官禄 相貌 财帛 兄弟 妻妾 男女 奴仆 田宅 疾厄 命'.split()
 VERSE_FILE = Path(__file__).resolve().parent.parent / 'references' / 'qizheng_verses.json'
 DIGNITY_FILE = VERSE_FILE.with_name('qizheng_dignity.json')
+BASIS_FILE = VERSE_FILE.with_name('qizheng_basis.json')
 # How another palace looks at this one, by the number of branches between them. 《星学大成》:
 # a star inside is 「临」, one arriving from the opposite or trine palaces is 「照」.
 ASPECTS = ((6, '对照'), (4, '三合照'), (8, '三合照'), (3, '四正照'), (9, '四正照'), (1, '夹'), (11, '夹'))
@@ -378,6 +379,12 @@ def render(out):
     if '小限' in out:
         lines += ['', '## 小限', '']
         lines += [f"- {r['年']}（太岁{r['太岁']}）：{r['宫']}宫" for r in out['小限']]
+    basis = json.loads(BASIS_FILE.read_text(encoding='utf-8'))
+    lines += ['', '## 怎么读这些条文', '',
+              '先读懂字句，再看星性和宫位，分清时代观念和自己的推测，最后落到能做的事。下面是依据。', '', '星性：']
+    lines += [f"- {r['星']}：{r['白话'].rstrip('。')}（「{r['原文']}」{r['出处']}）" for r in basis['星性']]
+    lines += ['', '词义：']
+    lines += [f"- {r['词']}：{r['意思'].rstrip('。')}（例：「{r['原文']}」）" for r in basis['词义']]
     lines += ['', '## 十二宫', '',
               '条文是《星学大成》等书的旧说法，不是对你的判断。没有星的宫，书里的看法是：',
               f'「{EMPTY_RULE}」（《星学大成》卷六）——先看对宫，再看三合，都没有才看宫主。']
@@ -388,7 +395,7 @@ def render(out):
             lines.append(f"{how}：{'、'.join(described(n, out) for n in stars)}。")
         lines.append(f"宫主：{described(item['宫主'], out)}，在{item['宫主所在']}宫。")
         for row in item['条文']:
-            say = '这句是旧时的重话，只照录' if row['重话'] else row['白话'].rstrip('。')
+            say = '重话（照“怎么读”拆开讲，提一句风险和可做的事，不当预言）' if row['重话'] else row['白话'].rstrip('。')
             if row['附带条件']:
                 say += '；原句还带别的条件，合不合要看原文'
             lines.append(f"- {say}（{row['星']}：「{row['原文'].replace(chr(12288), '，')}」{row['出处']}）")
