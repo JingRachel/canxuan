@@ -2,6 +2,7 @@
 import json
 import sys
 from datetime import datetime, timedelta, timezone
+from pathlib import Path
 from importlib.metadata import version
 
 import planets
@@ -38,6 +39,8 @@ CHANGE_NAMES = '天禄 天暗 天福 天耗 天荫 天贵 天刑 天印 天囚 �
 CHANGE_RING = '火星 月孛 木星 金星 土星 月球 水星 紫气 计都 罗睺'.split()
 # Same book, 「变曜」: what each one is said to govern.
 CHANGE_PALACES = '官禄 相貌 财帛 兄弟 妻妾 男女 奴仆 田宅 疾厄 命'.split()
+VERSE_FILE = Path(__file__).resolve().parent.parent / 'references' / 'qizheng_verses.json'
+VERSE_PALACES = ('命', '官禄', '财帛', '妻妾', '迁移', '福德')
 # 《张果星宗》三「定行限度法」, after the 命 palace; 命 itself lasts until the starting age.
 LIMITS = (('相貌', 10), ('福德', 11), ('官禄', 15), ('迁移', 8), ('疾厄', 7), ('妻妾', 11),
           ('奴仆', 4.5), ('男女', 4.5), ('田宅', 4.5), ('兄弟', 5), ('财帛', 5))
@@ -141,6 +144,41 @@ def yearly(life, birth_branch, year):
     branch = B[(year - 1984) % 12]
     where = B[(B.index(life) - (B.index(branch) - B.index(birth_branch))) % 12]
     return dict(年=year, 太岁=branch, 支=where)
+
+
+def holds(condition, out):
+    """Every part of the condition must be visible on this chart; anything unknown is False."""
+    stars = out['星']
+    named = lambda word: stars.get('月球' if word == '太阴' else word)
+    for part in condition.split('、'):
+        if part in ('昼生', '夜生'):
+            # 卯时到申时算昼; an hour-based stand-in for sunrise and sunset.
+            if (out['时支'] in '卯辰巳午未申') != (part == '昼生'):
+                return False
+        elif '与' in part and part.endswith('同宫'):
+            a, b = (named(x) for x in part[:-2].split('与'))
+            if not a or not b or a['宫'] != b['宫']:
+                return False
+        elif '在' in part and part.endswith('宫'):
+            star, place = part[:-1].split('在')
+            body = named(star)
+            if not body or place not in (body['宫'], body['事宫']):
+                return False
+        else:
+            return False
+    return True
+
+
+def readings(out):
+    rows = json.loads(VERSE_FILE.read_text(encoding='utf-8'))
+    found = []
+    for palace in VERSE_PALACES:
+        branch = out['十二宫'][palace]
+        inside = [name for name in ORDER if out['星'][name]['宫'] == branch]
+        ruler = next(name for name in ORDER if name.startswith(RULERS[branch]) or SHOWN.get(name) == RULERS[branch])
+        found.append(dict(宫=palace, 支=branch, 星=inside, 宫主=ruler, 宫主所在=out['星'][ruler]['事宫'],
+                          条文=[r for r in rows if r['宫'].removesuffix('宫') == palace and holds(r['条件'], out)]))
+    return found
 
 
 def nodes(jd):
@@ -254,6 +292,19 @@ def render(out):
     if '小限' in out:
         lines += ['', '## 小限', '']
         lines += [f"- {r['年']}（太岁{r['太岁']}）：{r['宫']}宫" for r in out['小限']]
+    lines += ['', '## 书上对这张盘的说法', '',
+              '下面是《星学大成》等书的旧说法，不是对你的判断；只收了能按盘面直接对上的条文，照宫、庙旺这类没有纳入。']
+    for item in readings(out):
+        lines += ['', f'### {item["宫"]}宫（{item["支"]}）', '']
+        if not item['星']:
+            lines.append(f"这一宫没有星。管这一宫的是{SHOWN.get(item['宫主'], item['宫主'])}，落在{item['宫主所在']}宫。")
+            continue
+        lines.append('宫里有：' + '、'.join(SHOWN.get(s, s) for s in item['星']) + '。')
+        if not item['条文']:
+            lines.append('本版收的条文里没有对得上的。')
+        for row in item['条文']:
+            say = '这句是旧时的重话，只照录' if row['重话'] else row['白话']
+            lines.append(f"- {say}（{row['星']}：「{row['原文'].replace(chr(12288), '，')}」{row['出处']}）")
     return '\n'.join(lines)
 
 

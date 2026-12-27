@@ -30,4 +30,5 @@
 !/tests/test_ziwei_reading.py
 !/tests/test_relations.py
 !/tests/test_qizheng.py
+!/canxuan/references/qizheng_verses.json
 !/tests/test_period_notes.py
