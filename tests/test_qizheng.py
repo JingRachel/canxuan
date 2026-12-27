@@ -85,7 +85,7 @@ class QiZheng(unittest.TestCase):
         rows = json.loads(qizheng.VERSE_FILE.read_text(encoding='utf-8'))
         known = set(qizheng.ORDER) | {'太阴'}
         for row in rows:
-            self.assertIn(row['宫'].removesuffix('宫'), qizheng.VERSE_PALACES)
+            self.assertIn(row['宫'].removesuffix('宫'), qizheng.PALACES)
             self.assertTrue(row['原文'] and row['链接'].startswith('https://zh.wikisource.org/'))
             self.assertIn(row['条件'].split('在')[0], known)
         fire = dict(宫='寅', 事宫='命')
@@ -94,9 +94,28 @@ class QiZheng(unittest.TestCase):
                                 ('火星与太阴同宫', True), ('昼生', True), ('夜生', False), ('无法判断', False)):
             self.assertEqual(qizheng.holds(condition, chart), want, condition)
 
-    def test_report_gives_no_reading(self):
+    def test_measuring_ruler(self):
+        self.assertAlmostEqual(sum(qizheng.RULER_WIDTHS.values()), qizheng.CIRCLE, places=3)
+        self.assertEqual(sorted(qizheng.RULER_WIDTHS), sorted(name for name, _ in qizheng.WIDTHS))
+        # 《张果星宗》一: 太阳子宫虚六度, 午宫星五度.
+        found = qizheng.ruler_degree(qizheng.mansion_start('虚') + 6, '子', '午')
+        self.assertEqual((found['宿'], int(found['入宿'])), ('星', 5))
+
+    def test_dignity_and_aspects(self):
+        self.assertEqual(qizheng.dignity('木星', '亥', '室'), ['庙'])
+        self.assertEqual(qizheng.dignity('月球', '戌', '奎'), ['庙'])
+        self.assertIn('怒', qizheng.dignity('太阳', '酉', '胃'))
+        self.assertIn('旺（另说）', qizheng.dignity('木星', '未', '井'))
+        chart = dict(星={name: dict(宫='丑', 事宫='') for name in qizheng.ORDER})
+        for name, branch in (('太阳', '午'), ('月球', '辰'), ('水星', '卯'), ('金星', '丑')):
+            chart['星'][name] = dict(宫=branch, 事宫='')
+        seen = qizheng.around('子', chart)
+        self.assertEqual((seen['对照'], seen['三合照'], seen['四正照']), (['太阳'], ['月球'], ['水星']))
+        self.assertIn('金星', seen['夹'])
+
+    def test_report_covers_every_palace(self):
         text = qizheng.render(qizheng.compute('2001-01-20T08:30', 'Asia/Shanghai', longitude_east=104.07))
-        for part in ('不带解读', '试验版', '紫气', '太阳时'):
+        for part in ['试验版', '紫气', '太阳时', '主线', '量天尺', '本位無星'] + [f'### {name}宫' for name in qizheng.PALACES]:
             self.assertIn(part, text)
 
 

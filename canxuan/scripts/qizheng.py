@@ -40,7 +40,11 @@ CHANGE_RING = '火星 月孛 木星 金星 土星 月球 水星 紫气 计都 �
 # Same book, 「变曜」: what each one is said to govern.
 CHANGE_PALACES = '官禄 相貌 财帛 兄弟 妻妾 男女 奴仆 田宅 疾厄 命'.split()
 VERSE_FILE = Path(__file__).resolve().parent.parent / 'references' / 'qizheng_verses.json'
-VERSE_PALACES = ('命', '官禄', '财帛', '妻妾', '迁移', '福德')
+DIGNITY_FILE = VERSE_FILE.with_name('qizheng_dignity.json')
+# How another palace looks at this one, by the number of branches between them. 《星学大成》:
+# a star inside is 「临」, one arriving from the opposite or trine palaces is 「照」.
+ASPECTS = ((6, '对照'), (4, '三合照'), (8, '三合照'), (3, '四正照'), (9, '四正照'), (1, '夹'), (11, '夹'))
+# Palaces and verses are listed below.
 # 《张果星宗》三「定行限度法」, after the 命 palace; 命 itself lasts until the starting age.
 LIMITS = (('相貌', 10), ('福德', 11), ('官禄', 15), ('迁移', 8), ('疾厄', 7), ('妻妾', 11),
           ('奴仆', 4.5), ('男女', 4.5), ('田宅', 4.5), ('兄弟', 5), ('财帛', 5))
@@ -106,6 +110,26 @@ def palace_span(sign, jd, frame):
     return begin, starts[(starts.index(begin) + 1) % 12]
 
 
+# 《元史》卷54 赤道宿度, in the same order as WIDTHS. The 「量天尺」 widths are not given in any
+# book; using the equatorial ones follows goodstar.app's reconstruction (checked 2026-12-27).
+RULER_WIDTHS = dict(角=12.1, 亢=9.2, 氐=16.3, 房=5.6, 心=6.5, 尾=19.1, 箕=10.4, 斗=25.2, 牛=7.2, 女=11.35, 虚=8.9575,
+                    危=15.4, 室=17.1, 壁=8.6, 奎=16.6, 娄=11.8, 胃=15.6, 昴=11.3, 毕=17.4, 觜=0.05, 参=11.1, 井=33.3,
+                    鬼=2.2, 柳=13.3, 星=6.3, 张=17.25, 翼=18.75, 轸=17.3)
+
+
+def ruler_degree(sun, sun_sign, life_sign):
+    """Sun's mansion and degree laid on the ruler, then moved back 30° of ruler per palace."""
+    name, degree = mansion(sun % CIRCLE)
+    order = list(RULER_WIDTHS)
+    before = sum(RULER_WIDTHS[x] for x in order[:order.index(name)])
+    point = (before + degree - (B.index(life_sign) - B.index(sun_sign)) % 12 * CIRCLE / 12) % CIRCLE
+    for x in order:
+        if point < RULER_WIDTHS[x]:
+            return dict(宿=x, 入宿=round(point, 2), 度主=MANSION_RULERS[x])
+        point -= RULER_WIDTHS[x]
+    return dict(宿=order[-1], 入宿=RULER_WIDTHS[order[-1]], 度主=MANSION_RULERS[order[-1]])
+
+
 def life_degree(sun, sun_sign, life_sign, jd, frame):
     """《张果星宗》一: the life degree sits in its palace where the Sun sits in the Sun's.
 
@@ -146,6 +170,23 @@ def yearly(life, birth_branch, year):
     return dict(年=year, 太岁=branch, 支=where)
 
 
+def dignity(star, branch, mansion_name):
+    """庙旺喜乐怒 for one star where it stands; side readings from the same book are marked."""
+    rows = json.loads(DIGNITY_FILE.read_text(encoding='utf-8'))
+    name = '太阴' if star == '月球' else star
+    return [r['类'] + ('' if r['总说'] else '（另说）') for r in rows
+            if r['星'] == name and r['位置'] in (branch, mansion_name)]
+
+
+def around(palace_branch, out):
+    """Stars in the other palaces that bear on this one, grouped by how they do."""
+    found = {}
+    for step, how in ASPECTS:
+        branch = B[(B.index(palace_branch) + step) % 12]
+        found.setdefault(how, []).extend(n for n in ORDER if out['星'][n]['宫'] == branch)
+    return {how: stars for how, stars in found.items() if stars}
+
+
 def holds(condition, out):
     """Every part of the condition must be visible on this chart; anything unknown is False."""
     stars = out['星']
@@ -169,14 +210,36 @@ def holds(condition, out):
     return True
 
 
+PALACES = ('命', '财帛', '兄弟', '田宅', '男女', '奴仆', '妻妾', '疾厄', '迁移', '官禄', '福德', '相貌')
+# 《星学大成》卷六「论命宫主星歌」
+EMPTY_RULE = '本位無星理對宮，縱橫三合理皆同。若無一宿推宮主，宮主星同斷吉凶。'
+LETTERS = dict(日='太阳', 月='月球', 木='木星', 火='火星', 土='土星', 金='金星', 水='水星')
+
+
+def described(name, out):
+    """「日（庙、旺）」: the star with its standing where it sits."""
+    body = out['星'][name]
+    state = dignity(name, body['宫'], body['宿'])
+    return SHOWN.get(name, name) + (f"（{'、'.join(state)}）" if state else '')
+
+
+def lords(out):
+    """宫主、度主、身主、身度主; 昼生以命度主为重, 夜生以身度主为重."""
+    day = out['时支'] in '卯辰巳午未申'
+    found = [('命宫主', LETTERS[out['命主']])]
+    found += [('命度主', LETTERS[d['度主']]) for d in out['命度']]
+    found += [('身宫主', LETTERS[out['身宫主']]), ('身度主', LETTERS[out['身度主']])]
+    return day, found
+
+
 def readings(out):
     rows = json.loads(VERSE_FILE.read_text(encoding='utf-8'))
     found = []
-    for palace in VERSE_PALACES:
+    for palace in PALACES:
         branch = out['十二宫'][palace]
-        inside = [name for name in ORDER if out['星'][name]['宫'] == branch]
-        ruler = next(name for name in ORDER if name.startswith(RULERS[branch]) or SHOWN.get(name) == RULERS[branch])
-        found.append(dict(宫=palace, 支=branch, 星=inside, 宫主=ruler, 宫主所在=out['星'][ruler]['事宫'],
+        ruler = LETTERS[RULERS[branch]]
+        found.append(dict(宫=palace, 支=branch, 星=[n for n in ORDER if out['星'][n]['宫'] == branch],
+                          照=around(branch, out), 宫主=ruler, 宫主所在=out['星'][ruler]['事宫'],
                           条文=[r for r in rows if r['宫'].removesuffix('宫') == palace and holds(r['条件'], out)]))
     return found
 
@@ -221,7 +284,8 @@ def chart(utc, hour_branch, frame='授时'):
     degree = life_degree(to_ancient(longitudes['太阳'], jd), sun['宫'], B[life], jd, frame)
     start, _ = palace_span(sun['宫'], jd, frame)
     inside = (to_ancient(longitudes['太阳'], jd) - start) % CIRCLE
-    return dict(时支=hour_branch, 取法=frame, 命度入宫=round(inside, 2), 命宫=B[life], 命主=RULERS[B[life]], 身宫=moon['宫'],
+    by_ruler = ruler_degree(to_ancient(longitudes['太阳'], jd), sun['宫'], B[life])
+    return dict(量天尺命度=by_ruler, 时支=hour_branch, 取法=frame, 命度入宫=round(inside, 2), 命宫=B[life], 命主=RULERS[B[life]], 身宫=moon['宫'],
                 身宫主=RULERS[moon['宫']], 身度主=MANSION_RULERS[moon['宿']], 命度=degree,
                 十二宫={name: branch for branch, name in houses.items()}, 星=bodies)
 
@@ -260,8 +324,7 @@ def compute(local=None, zone=None, fold=None, longitude_east=None, frame='授时
 
 
 def render(out):
-    lines = ['# 七政四余本命位置（试验版）', '',
-             '只排位置，不带解读：解读所需的原文还没有收集。没有和别的排盘程序对照过。',
+    lines = ['# 七政四余命盘（试验版）', '',
              f"取法：{'授时黄道宿度与宫界（随星座，按岁差换算）' if out['取法'] == '授时' else '宫按回归黄道（春分起戌），宿度仍按授时宿表'}；"
              '命宫用太阳过卯法；计都取升交点、罗睺相对；月孛取平远地点；紫气用辛巳元推步，天上没有对应天体。',
              out['时间说明']]
@@ -269,13 +332,24 @@ def render(out):
         lines.append(f"钟表时辰不同，那样命宫在{out['钟表时辰命宫']}。")
     lines += ['', '“落在”一栏只是那一格的传统名称，不表示吉凶；例如落疾厄宫不等于会生病。']
     degrees = '，或 '.join(f"{d['宿']} {d['入宿']:.1f} 度（度主{d['度主']}）" for d in out['命度'])
-    lines += ['', f"命度：{degrees or '两宫宽窄不同，定不下来'}。"]
+    ruler = out['量天尺命度']
+    lines += ['', f"命度：{degrees or '两宫宽窄不同，定不下来'}。"
+              f"另一种量法（量天尺，按赤道宿宽复原，360 制）：{ruler['宿']} {ruler['入宿']:.1f} 度（度主{ruler['度主']}）。"
+              '书里没有载尺上各宿的宽度，两种并列。']
+    day, found = lords(out)
+    lines += ['', '## 主线：命与身', '',
+              f"{'昼生' if day else '夜生'}（按时辰粗分）。书里说「{'晝生看命度主' if day else '夜生看身度主'}」。", '']
+    for title, name in found:
+        body = out['星'][name]
+        seen = around(body['宫'], out)
+        lit = '；'.join(f"{how}{'、'.join(described(n, out) for n in stars)}" for how, stars in seen.items() if how in ('对照', '三合照'))
+        lines.append(f"- {title}：{described(name, out)}，在{body['事宫']}宫" + (f"；{lit}" if lit else '') + '。')
     lines += ['', f"命宫 {out['命宫']}（宫主{out['命主']}），身宫 {out['身宫']}（宫主{out['身宫主']}，身度主{out['身度主']}）。", '',
-              '|星|宫|宿度（古度）|落在|', '|---|---|---|---|']
+              '|星|宫|宿度（古度）|落在|庙旺|', '|---|---|---|---|---|']
     near = []
     for name, body in out['星'].items():
         shown = SHOWN.get(name, name)
-        lines.append(f"|{shown}|{body['宫']}|{body['宿']} {body['入宿']:.2f}|{body['事宫']}宫|")
+        lines.append(f"|{shown}|{body['宫']}|{body['宿']} {body['入宿']:.2f}|{body['事宫']}宫|{'、'.join(dignity(name, body['宫'], body['宿']))}|")
         if body['离宫界'] < 1:
             near.append(shown)
     if near:
@@ -292,16 +366,15 @@ def render(out):
     if '小限' in out:
         lines += ['', '## 小限', '']
         lines += [f"- {r['年']}（太岁{r['太岁']}）：{r['宫']}宫" for r in out['小限']]
-    lines += ['', '## 书上对这张盘的说法', '',
-              '下面是《星学大成》等书的旧说法，不是对你的判断；只收了能按盘面直接对上的条文，照宫、庙旺这类没有纳入。']
+    lines += ['', '## 十二宫', '',
+              '条文是《星学大成》等书的旧说法，不是对你的判断。没有星的宫，书里的看法是：',
+              f'「{EMPTY_RULE}」（《星学大成》卷六）——先看对宫，再看三合，都没有才看宫主。']
     for item in readings(out):
         lines += ['', f'### {item["宫"]}宫（{item["支"]}）', '']
-        if not item['星']:
-            lines.append(f"这一宫没有星。管这一宫的是{SHOWN.get(item['宫主'], item['宫主'])}，落在{item['宫主所在']}宫。")
-            continue
-        lines.append('宫里有：' + '、'.join(SHOWN.get(s, s) for s in item['星']) + '。')
-        if not item['条文']:
-            lines.append('本版收的条文里没有对得上的。')
+        lines.append('宫里：' + ('、'.join(described(n, out) for n in item['星']) if item['星'] else '无星') + '。')
+        for how, stars in item['照'].items():
+            lines.append(f"{how}：{'、'.join(described(n, out) for n in stars)}。")
+        lines.append(f"宫主：{described(item['宫主'], out)}，在{item['宫主所在']}宫。")
         for row in item['条文']:
             say = '这句是旧时的重话，只照录' if row['重话'] else row['白话']
             lines.append(f"- {say}（{row['星']}：「{row['原文'].replace(chr(12288), '，')}」{row['出处']}）")

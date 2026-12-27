@@ -31,4 +31,5 @@
 !/tests/test_relations.py
 !/tests/test_qizheng.py
 !/canxuan/references/qizheng_verses.json
+!/canxuan/references/qizheng_dignity.json
 !/tests/test_period_notes.py
