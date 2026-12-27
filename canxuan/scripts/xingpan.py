@@ -6,6 +6,7 @@ Without a birth time or place there is no ascendant and no houses, so both are r
 """
 from itertools import combinations
 import json
+from pathlib import Path
 import sys
 
 from calendar_core import SIGNS, TimeInputError
@@ -14,6 +15,8 @@ import natal_houses
 
 SEVEN = ('太阳', '月球', '水星', '金星', '火星', '木星', '土星')
 OUTER = ('天王星', '海王星', '冥王星')
+TEXT_FILE = Path(__file__).resolve().parent.parent / 'references' / 'xingpan.json'
+
 # Traditional essential dignities; outer planets are given none.
 EXALT = dict(太阳='白羊', 月球='金牛', 水星='处女', 金星='双鱼', 火星='摩羯', 木星='巨蟹', 土星='天秤')
 # This version's choice of orbs, in degrees; sources differ.
@@ -89,6 +92,30 @@ def linked(name, out):
     return '、'.join(rows) or '没有主要相位'
 
 
+def said(row):
+    quote = f"（{row['出处']}：“{row['原文']}”）"
+    if row['重话']:
+        return '重话（讲清依据，提一句风险和可做的事，不当预言）' + quote
+    return row['白话'].rstrip('。') + quote
+
+
+def quotations(out):
+    """Old-book lines for this chart: sun, moon and rising sign, each planet's house, the chart ruler's nature."""
+    book = json.loads(TEXT_FILE.read_text(encoding='utf-8'))
+    signs = dict(太阳=out['星']['太阳']['星座'], 月球=out['星']['月球']['星座'], 上升=out['上升']['星座'])
+    lines = ['', '## 星座：太阳、月亮、上升', '', book['说明']]
+    for r in book['星座']:
+        if r['星'] in signs and r['座'].removesuffix('座') == signs[r['星']]:
+            lines.append(f"- {r['星']}{signs[r['星']]}座：{said(r)}")
+    lines += ['', f"## 命主星{out['命主']}的本性（得位和失位两面）", '']
+    lines += [f"- {said(r)}" for r in book['本性'] if r['星'] == out['命主']]
+    lines += ['', '## 各星落宫的书上说法', '', '这些话换谁星落同一宫都一样，和相位、庙旺合起来看。']
+    for r in book['落宫']:
+        if r['星'] in out['星'] and int(r['宫']) == out['星'][r['星']]['宫']:
+            lines.append(f"- {r['星']}在第{r['宫']}宫：{said(r)}")
+    return lines
+
+
 def render(out):
     asc = out['上升']
     lines = ['# 西方本命星盘（试验版）', '',
@@ -99,6 +126,7 @@ def render(out):
     for title, name in (('命主星（代表本人怎么行动）', out['命主']), ('太阳（想成为什么样）', '太阳'), ('月亮（感受和习惯）', '月球')):
         lines.append(f"- {title}：{shown(name, out)}；{linked(name, out)}。")
     lines.append(f"- 上升点：{linked('上升', out)}。")
+    lines += quotations(out)
     lines += ['', '## 十二宫', '', '|宫|主题|星座|宫内|宫主去向|', '|---|---|---|---|---|']
     for h in out['十二宫']:
         inside = '、'.join(n + ('' if out['星'][n]['另一宫制'] == h['宫'] else f"（另一宫制第{out['星'][n]['另一宫制']}宫）")

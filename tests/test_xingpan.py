@@ -26,8 +26,11 @@ class Xingpan(unittest.TestCase):
         self.assertTrue(out['昼生'])
         self.assertEqual(out['命主'], out['十二宫'][0]['宫主'])
         report = xingpan.render(out)
-        for title in ('## 主线', '## 十二宫', '## 相位'):
+        for title in ('## 主线', '## 星座', '## 各星落宫', '## 十二宫', '## 相位'):
             self.assertIn(title, report)
+        self.assertIn('太阳处女座：', report)
+        self.assertIn('月球', report.split('## 星座')[1].split('## 命主')[0])
+        self.assertEqual(report.split('## 各星落宫')[1].split('## 十二宫')[0].count('宫：'), 7)
 
 
 if __name__ == '__main__':

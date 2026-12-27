@@ -1,0 +1,1201 @@
+{
+ "说明": "西方古书条文，由 GPT 查录；PDF 来源的引文未经第二次逐字复核。白话是本项目的转述。",
+ "本性": [
+  {
+   "星": "太阳",
+   "原文": "Very faithfull, keeping their Promises with all punctuality",
+   "出处": "William Lilly《Christian Astrology》(1647) I, ch. XI（得势）",
+   "链接": "https://upload.wikimedia.org/wikipedia/commons/6/63/Christian_Astrology_%28IA_ca-william-lilly%29.pdf",
+   "白话": "莉莉把太阳得势作为判断条件，守信用，答应的事会按时兑现。",
+   "重话": false
+  },
+  {
+   "星": "太阳",
+   "原文": "Then the Solar man is Arrogant and Proud, disdaining all men",
+   "出处": "William Lilly《Christian Astrology》(1647) I, ch. XI（失势）",
+   "链接": "https://upload.wikimedia.org/wikipedia/commons/6/63/Christian_Astrology_%28IA_ca-william-lilly%29.pdf",
+   "白话": "莉莉把太阳失势作为判断条件，自负，容易看不起人。",
+   "重话": false
+  },
+  {
+   "星": "月球",
+   "原文": "She signifieth one of composed Manners, a soft, tender creature, a Lover of all honest and ingenious Sciences, a Searcher of, and Delighter in Novelties",
+   "出处": "William Lilly《Christian Astrology》(1647) I, ch. XIIII（得势）",
+   "链接": "https://upload.wikimedia.org/wikipedia/commons/6/63/Christian_Astrology_%28IA_ca-william-lilly%29.pdf",
+   "白话": "莉莉把月亮得势作为判断条件，举止沉静温和，喜欢研究新事物。",
+   "重话": false
+  },
+  {
+   "星": "月球",
+   "原文": "A meer Vagabond, idle Person, hating Labour, a Drunkard, a Sot, one of no Spirit or Forecast",
+   "出处": "William Lilly《Christian Astrology》(1647) I, ch. XIIII（失势）",
+   "链接": "https://upload.wikimedia.org/wikipedia/commons/6/63/Christian_Astrology_%28IA_ca-william-lilly%29.pdf",
+   "白话": "莉莉把月亮失势作为判断条件，原书以贬语形容懒散、酗酒和缺乏打算。",
+   "重话": true
+  },
+  {
+   "星": "水星",
+   "原文": "Being well dignified, he represents a man of a subtill and politick braine, intellect, and cogitation; an excellent disputant or Logician",
+   "出处": "William Lilly《Christian Astrology》(1647) I, ch. XIII（得势）",
+   "链接": "https://upload.wikimedia.org/wikipedia/commons/6/63/Christian_Astrology_%28IA_ca-william-lilly%29.pdf",
+   "白话": "莉莉把水星得势作为判断条件，思维灵活，善于辩论和讲逻辑。",
+   "重话": false
+  },
+  {
+   "星": "水星",
+   "原文": "A troublesome wit, a kinde of Heretick man, his tongue and Pen against every man",
+   "出处": "William Lilly《Christian Astrology》(1647) I, ch. XIII（失势）",
+   "链接": "https://upload.wikimedia.org/wikipedia/commons/6/63/Christian_Astrology_%28IA_ca-william-lilly%29.pdf",
+   "白话": "莉莉把水星失势作为判断条件，容易用言辞和文字攻击别人。",
+   "重话": false
+  },
+  {
+   "星": "金星",
+   "原文": "Shee signifies a quiet man, not given to Law, Quarrel or Wrangling",
+   "出处": "William Lilly《Christian Astrology》(1647) I, ch. XII（得势）",
+   "链接": "https://upload.wikimedia.org/wikipedia/commons/6/63/Christian_Astrology_%28IA_ca-william-lilly%29.pdf",
+   "白话": "莉莉把金星得势作为判断条件，性情安静，少与人争执。",
+   "重话": false
+  },
+  {
+   "星": "金星",
+   "原文": "Then he is Riotous, Expensive",
+   "出处": "William Lilly《Christian Astrology》(1647) I, ch. XII（失势）",
+   "链接": "https://upload.wikimedia.org/wikipedia/commons/6/63/Christian_Astrology_%28IA_ca-william-lilly%29.pdf",
+   "白话": "莉莉把金星失势作为判断条件，生活放纵，花费大。",
+   "重话": false
+  },
+  {
+   "星": "火星",
+   "原文": "In feats of Warre and Courage invincible, scorning any should exceed him, subject to no Reason, Bold, Confident, Immoveable",
+   "出处": "William Lilly《Christian Astrology》(1647) I, ch. X（得势）",
+   "链接": "https://upload.wikimedia.org/wikipedia/commons/6/63/Christian_Astrology_%28IA_ca-william-lilly%29.pdf",
+   "白话": "莉莉把火星得势作为判断条件，勇敢坚定、好胜，也可能听不进道理。",
+   "重话": false
+  },
+  {
+   "星": "火星",
+   "原文": "Then he is a Prattler without modesty or honesty, a lover of Slaughter and Quarrels",
+   "出处": "William Lilly《Christian Astrology》(1647) I, ch. X（失势）",
+   "链接": "https://upload.wikimedia.org/wikipedia/commons/6/63/Christian_Astrology_%28IA_ca-william-lilly%29.pdf",
+   "白话": "莉莉把火星失势作为判断条件，旧文提到口无遮拦、好争斗甚至杀戮。",
+   "重话": true
+  },
+  {
+   "星": "木星",
+   "原文": "Then is he Magnanimous, Faithfull, Bashfull, Aspiring in an honourable way at high matters, in all his actions a Lover of faire Dealing",
+   "出处": "William Lilly《Christian Astrology》(1647) I, ch. IX（得势）",
+   "链接": "https://upload.wikimedia.org/wikipedia/commons/6/63/Christian_Astrology_%28IA_ca-william-lilly%29.pdf",
+   "白话": "莉莉把木星得势作为判断条件，宽厚守信，重视公平。",
+   "重话": false
+  },
+  {
+   "星": "木星",
+   "原文": "When ♃ is unfortunate, then he wastes his Patrimony, suffers every one to cozen him",
+   "出处": "William Lilly《Christian Astrology》(1647) I, ch. IX（失势）",
+   "链接": "https://upload.wikimedia.org/wikipedia/commons/6/63/Christian_Astrology_%28IA_ca-william-lilly%29.pdf",
+   "白话": "莉莉把木星失势作为判断条件，容易耗费家产、受人蒙骗。",
+   "重话": false
+  },
+  {
+   "星": "土星",
+   "原文": "Then he is profound in Imagination, in his Acts severe, in words reserved, in speaking and giving very spare, in labour patient",
+   "出处": "William Lilly《Christian Astrology》(1647) I, ch. VIII（得势）",
+   "链接": "https://upload.wikimedia.org/wikipedia/commons/6/63/Christian_Astrology_%28IA_ca-william-lilly%29.pdf",
+   "白话": "莉莉把土星得势作为判断条件，心思深，言语少，做事有耐心。",
+   "重话": false
+  },
+  {
+   "星": "土星",
+   "原文": "Then he is envious, covetous, jealous and mistrustfull",
+   "出处": "William Lilly《Christian Astrology》(1647) I, ch. VIII（失势）",
+   "链接": "https://upload.wikimedia.org/wikipedia/commons/6/63/Christian_Astrology_%28IA_ca-william-lilly%29.pdf",
+   "白话": "莉莉把土星失势作为判断条件，容易嫉妒、贪求和猜疑。",
+   "重话": false
+  }
+ ],
+ "落宫": [
+  {
+   "星": "太阳",
+   "宫": 1,
+   "原文": "When rising, i.e., in the first house, it gives a light, sanguine complexion, light hair growing thin, round face, large head, good stature, large eyes, dignified appearance and carriage. It gives good health and vitality, ambition, courage, love of power and authority, honour, pride, and strength of will. It is good for general success and advancement and for the goodwill of superiors.",
+   "出处": "Alan Leo、H. S. Green《The Horoscope in Detail》(1906, 第2版) ch. V, Sun / When rising",
+   "链接": "https://benebellwen.com/wp-content/uploads/2014/06/alan-leo-the-horoscope-in-detail.pdf",
+   "白话": "原书把太阳升起与自信、抱负、追求权力及上级赏识联系起来。",
+   "重话": false
+  },
+  {
+   "星": "太阳",
+   "宫": 2,
+   "原文": "Good for money or property, especially through persons and occupations signified by the Sun; but it tends to extravagance.",
+   "出处": "Alan Leo、H. S. Green《The Horoscope in Detail》(1906, 第2版) ch. V, Sun / House 2",
+   "链接": "https://benebellwen.com/wp-content/uploads/2014/06/alan-leo-the-horoscope-in-detail.pdf",
+   "白话": "有利钱财和房产，也易花费过多。",
+   "重话": false
+  },
+  {
+   "星": "太阳",
+   "宫": 3,
+   "原文": "Good for education, science, writings, literature; goodwill of relatives and help through them. In cardinal or mutable signs many short journeys for pleasure or through the occupation.",
+   "出处": "Alan Leo、H. S. Green《The Horoscope in Detail》(1906, 第2版) ch. V, Sun / House 3",
+   "链接": "https://benebellwen.com/wp-content/uploads/2014/06/alan-leo-the-horoscope-in-detail.pdf",
+   "白话": "利学习、写作及获得亲属支持，基本或变动星座还涉及短途出行。",
+   "重话": false
+  },
+  {
+   "星": "太阳",
+   "宫": 4,
+   "原文": "Attachment to parents; probable inheritance through them; honour and success in latter part of life; good for house, land, property, and occupations connected with them. Slightly weakens the constitution. May incline to secrecy, reserve, or psychic experiences.",
+   "出处": "Alan Leo、H. S. Green《The Horoscope in Detail》(1906, 第2版) ch. V, Sun / House 4",
+   "链接": "https://benebellwen.com/wp-content/uploads/2014/06/alan-leo-the-horoscope-in-detail.pdf",
+   "白话": "依恋父母，或承继家产，晚年有成，也提到体质稍弱。",
+   "重话": false
+  },
+  {
+   "星": "太阳",
+   "宫": 5,
+   "原文": "Good for society, amusements, pleasure, drama, music, for relations to children and schools. Only a small family.",
+   "出处": "Alan Leo、H. S. Green《The Horoscope in Detail》(1906, 第2版) ch. V, Sun / House 5",
+   "链接": "https://benebellwen.com/wp-content/uploads/2014/06/alan-leo-the-horoscope-in-detail.pdf",
+   "白话": "喜欢交际和戏剧音乐，原书也说家庭规模较小。",
+   "重话": false
+  },
+  {
+   "星": "太阳",
+   "宫": 6,
+   "原文": "May slightly weaken health and cause delicacy, but unless affected this is not serious. Success in responsible posts under others as manager, organiser, overseer, etc.; also success through subordinates or those in own employ.",
+   "出处": "Alan Leo、H. S. Green《The Horoscope in Detail》(1906, 第2版) ch. V, Sun / House 6",
+   "链接": "https://benebellwen.com/wp-content/uploads/2014/06/alan-leo-the-horoscope-in-detail.pdf",
+   "白话": "体质可能略弱，未受克时原书认为不严重，受雇管理事务也能有成。",
+   "重话": false
+  },
+  {
+   "星": "太阳",
+   "宫": 7,
+   "原文": "Good for marriage, partnership, and general popularity, especially with superiors. If well aspected, rise in life through or after marriage.",
+   "出处": "Alan Leo、H. S. Green《The Horoscope in Detail》(1906, 第2版) ch. V, Sun / House 7",
+   "链接": "https://benebellwen.com/wp-content/uploads/2014/06/alan-leo-the-horoscope-in-detail.pdf",
+   "白话": "利婚姻、合作和人缘，相位好时可借婚姻或在婚后发展。",
+   "重话": false
+  },
+  {
+   "星": "太阳",
+   "宫": 8,
+   "原文": "Gain or honour through marriage or partnership. Some danger of death in middle life. In a woman's horoscope danger of death of husband.",
+   "出处": "Alan Leo、H. S. Green《The Horoscope in Detail》(1906, 第2版) ch. V, Sun / House 8",
+   "链接": "https://benebellwen.com/wp-content/uploads/2014/06/alan-leo-the-horoscope-in-detail.pdf",
+   "白话": "婚姻或合作可带来利益与荣誉，另有本人或丈夫死亡的重断。",
+   "重话": true
+  },
+  {
+   "星": "太阳",
+   "宫": 9,
+   "原文": "Good for success in matters connected with church, law, universities, learning, voyages, foreign countries. Ambition and enterprise. In cardinal or mutable signs, increases travelling.",
+   "出处": "Alan Leo、H. S. Green《The Horoscope in Detail》(1906, 第2版) ch. V, Sun / House 9",
+   "链接": "https://benebellwen.com/wp-content/uploads/2014/06/alan-leo-the-horoscope-in-detail.pdf",
+   "白话": "利宗教、法律、大学与学术事务，基本或变动星座还增加出行。",
+   "重话": false
+  },
+  {
+   "星": "太阳",
+   "宫": 10,
+   "原文": "Success in the occupation, honours, dignities, favour of superiors, fame, responsible positions, rise in life. The native will probably be the most successful member of his family. Good for the parents and for honour, gain, or occupation through the father.",
+   "出处": "Alan Leo、H. S. Green《The Horoscope in Detail》(1906, 第2版) ch. V, Sun / House 10",
+   "链接": "https://benebellwen.com/wp-content/uploads/2014/06/alan-leo-the-horoscope-in-detail.pdf",
+   "白话": "事业上有获认可、担责和受上级赏识的机会。",
+   "重话": false
+  },
+  {
+   "星": "太阳",
+   "宫": 11,
+   "原文": "Help and pleasure through friends; acquaintances among superiors, dignitaries, and those in responsible positions generally. Social success.",
+   "出处": "Alan Leo、H. S. Green《The Horoscope in Detail》(1906, 第2版) ch. V, Sun / House 11",
+   "链接": "https://benebellwen.com/wp-content/uploads/2014/06/alan-leo-the-horoscope-in-detail.pdf",
+   "白话": "从朋友处得帮助和乐趣，也能结识有地位的人。",
+   "重话": false
+  },
+  {
+   "星": "太阳",
+   "宫": 12,
+   "原文": "Success in some occupation that is quiet, secret, obscure, or unpopular; or in one relating to prisons, almshouses, hospitals, etc. Enemies are overcome. Help and charity received from superiors if needed. A quiet, retired life. May be attracted to occultism. If afflicted, separation from kindred, danger of imprisonment or exile; disfavour of superiors and authorities.",
+   "出处": "Alan Leo、H. S. Green《The Horoscope in Detail》(1906, 第2版) ch. V, Sun / House 12",
+   "链接": "https://benebellwen.com/wp-content/uploads/2014/06/alan-leo-the-horoscope-in-detail.pdf",
+   "白话": "利幕后工作，受克时原书另提亲人分离、监禁或流放。",
+   "重话": true
+  },
+  {
+   "星": "月球",
+   "宫": 1,
+   "原文": "When rising, the stature is full but not tall, face round and pale, hair plentiful, eyes grey, figure inclining to plumpness or stoutness.",
+   "出处": "Alan Leo、H. S. Green《The Horoscope in Detail》(1906, 第2版) ch. V, Moon / When rising",
+   "链接": "https://benebellwen.com/wp-content/uploads/2014/06/alan-leo-the-horoscope-in-detail.pdf",
+   "白话": "月亮升起时，原书描写体形丰满、脸圆、发量多。",
+   "重话": false
+  },
+  {
+   "星": "月球",
+   "宫": 2,
+   "原文": "If unafflicted, is good for money through things governed by the ☽ and the sign it is in: the finances are variable, however.",
+   "出处": "Alan Leo、H. S. Green《The Horoscope in Detail》(1906, 第2版) ch. V, Moon / House 2",
+   "链接": "https://benebellwen.com/wp-content/uploads/2014/06/alan-leo-the-horoscope-in-detail.pdf",
+   "白话": "未受克时利求财，但财务仍有波动。",
+   "重话": false
+  },
+  {
+   "星": "月球",
+   "宫": 3,
+   "原文": "Much travelling; an active mind, inquiring into many subjects, but apt to be superficial. More imaginative than intellectual, and more fanciful than either; but if well aspected, good for education and mental ability.",
+   "出处": "Alan Leo、H. S. Green《The Horoscope in Detail》(1906, 第2版) ch. V, Moon / House 3",
+   "链接": "https://benebellwen.com/wp-content/uploads/2014/06/alan-leo-the-horoscope-in-detail.pdf",
+   "白话": "喜欢走动和探究，相位好时有利学习。",
+   "重话": false
+  },
+  {
+   "星": "月球",
+   "宫": 4,
+   "原文": "If free from affliction, good for the home and family life; gain through houses or land or by inheritance; several removals.",
+   "出处": "Alan Leo、H. S. Green《The Horoscope in Detail》(1906, 第2版) ch. V, Moon / House 4",
+   "链接": "https://benebellwen.com/wp-content/uploads/2014/06/alan-leo-the-horoscope-in-detail.pdf",
+   "白话": "未受克时利家庭生活与继承，也提到多次搬家。",
+   "重话": false
+  },
+  {
+   "星": "月球",
+   "宫": 5,
+   "原文": "Several children (but this depends upon sign); fond of pleasure, amusements, company; changeable affections; strong bent towards speculation. If afflicted, trouble or loss through these.",
+   "出处": "Alan Leo、H. S. Green《The Horoscope in Detail》(1906, 第2版) ch. V, Moon / House 5",
+   "链接": "https://benebellwen.com/wp-content/uploads/2014/06/alan-leo-the-horoscope-in-detail.pdf",
+   "白话": "喜欢娱乐与交际，感情易变，受克时相关活动可能带来损失。",
+   "重话": false
+  },
+  {
+   "星": "月球",
+   "宫": 6,
+   "原文": "If unafflicted, gain through servants or in a subordinate position. Better servant than master. Good for occupations of the ☽ or the sign it is in. Tends to weaken health slightly, but this depends mainly on aspects and sign.",
+   "出处": "Alan Leo、H. S. Green《The Horoscope in Detail》(1906, 第2版) ch. V, Moon / House 6",
+   "链接": "https://benebellwen.com/wp-content/uploads/2014/06/alan-leo-the-horoscope-in-detail.pdf",
+   "白话": "未受克时可从受雇工作获益，健康还要看相位和星座。",
+   "重话": false
+  },
+  {
+   "星": "月球",
+   "宫": 7,
+   "原文": "Unafflicted, is good for marriage, popularity, public favour, social success; also for money or property by marriage, and for partnership.",
+   "出处": "Alan Leo、H. S. Green《The Horoscope in Detail》(1906, 第2版) ch. V, Moon / House 7",
+   "链接": "https://benebellwen.com/wp-content/uploads/2014/06/alan-leo-the-horoscope-in-detail.pdf",
+   "白话": "未受克时利婚姻、公众关系与合作。",
+   "重话": false
+  },
+  {
+   "星": "月球",
+   "宫": 8,
+   "原文": "If well aspected, possibility of money by legacy and the goods of the dead, also through mother, wife, or partner. Afflicted, loss through these, and disease or death of the nature of the sign and affecting planets. Increases number of children but threatens death of one.",
+   "出处": "Alan Leo、H. S. Green《The Horoscope in Detail》(1906, 第2版) ch. V, Moon / House 8",
+   "链接": "https://benebellwen.com/wp-content/uploads/2014/06/alan-leo-the-horoscope-in-detail.pdf",
+   "白话": "相位好时或获遗赠，受克时原书提到损失和疾病，另有子女死亡重断。",
+   "重话": true
+  },
+  {
+   "星": "月球",
+   "宫": 9,
+   "原文": "Travels, long journeys, voyages, either for occupation or pleasure. Inclines to religion, philosophy, or to mysticism, and may give remarkable dreams or psychic experiences. Imaginative, changeable mind. If afflicted, trouble or danger from travel of the nature of the afflicting planet.",
+   "出处": "Alan Leo、H. S. Green《The Horoscope in Detail》(1906, 第2版) ch. V, Moon / House 9",
+   "链接": "https://benebellwen.com/wp-content/uploads/2014/06/alan-leo-the-horoscope-in-detail.pdf",
+   "白话": "常有远行，受克时出行可能不顺。",
+   "重话": false
+  },
+  {
+   "星": "月球",
+   "宫": 10,
+   "原文": "The favour of the public, success in public ventures; it bears upon occupation and brings the native before the public; there is carefulness in money matters, and usually gain of money or property. Serious affliction may reverse all this and bring many changes; a certain amount of change in the circumstances is inevitable.",
+   "出处": "Alan Leo、H. S. Green《The Horoscope in Detail》(1906, 第2版) ch. V, Moon / House 10",
+   "链接": "https://benebellwen.com/wp-content/uploads/2014/06/alan-leo-the-horoscope-in-detail.pdf",
+   "白话": "易获公众支持，处境也多变化。",
+   "重话": false
+  },
+  {
+   "星": "月球",
+   "宫": 11,
+   "原文": "Many acquaintances; good for social life and popularity, for joining clubs, societies, associations, large companies. Friends among women.",
+   "出处": "Alan Leo、H. S. Green《The Horoscope in Detail》(1906, 第2版) ch. V, Moon / House 11",
+   "链接": "https://benebellwen.com/wp-content/uploads/2014/06/alan-leo-the-horoscope-in-detail.pdf",
+   "白话": "交游广，原书特别提到女性朋友。",
+   "重话": false
+  },
+  {
+   "星": "月球",
+   "宫": 12,
+   "原文": "Good for the home life and for occupations that involve seclusion rather than publicity, nursing, domestic affairs, hospital work, prisons, workhouses, charitable movements. If afflicted, deceit, enmity.",
+   "出处": "Alan Leo、H. S. Green《The Horoscope in Detail》(1906, 第2版) ch. V, Moon / House 12",
+   "链接": "https://benebellwen.com/wp-content/uploads/2014/06/alan-leo-the-horoscope-in-detail.pdf",
+   "白话": "利家庭、护理与幕后工作，受克时有欺骗或敌意之说。",
+   "重话": true
+  },
+  {
+   "星": "水星",
+   "宫": 1,
+   "原文": "When rising, it makes the stature, body, and face rather longer and more slender than the average for the sign, with a high forehead, thin and long nose, thin beard and plentiful hair, brown to dark; also a busy, active manner.",
+   "出处": "Alan Leo、H. S. Green《The Horoscope in Detail》(1906, 第2版) ch. V, Mercury / When rising",
+   "链接": "https://benebellwen.com/wp-content/uploads/2014/06/alan-leo-the-horoscope-in-detail.pdf",
+   "白话": "水星升起时，原书写身形较修长、举止忙碌活跃。",
+   "重话": false
+  },
+  {
+   "星": "水星",
+   "宫": 2,
+   "原文": "Gain through any ☿ occupation, according the planet in closest aspect.",
+   "出处": "Alan Leo、H. S. Green《The Horoscope in Detail》(1906, 第2版) ch. V, Mercury / House 2",
+   "链接": "https://benebellwen.com/wp-content/uploads/2014/06/alan-leo-the-horoscope-in-detail.pdf",
+   "白话": "可从水星所指行业获益，具体看相位最接近的星。",
+   "重话": false
+  },
+  {
+   "星": "水星",
+   "宫": 3,
+   "原文": "Strengthens all ☿ activities; good for the mind, education, writings, travel, brethren, etc., and benefit through them.",
+   "出处": "Alan Leo、H. S. Green《The Horoscope in Detail》(1906, 第2版) ch. V, Mercury / House 3",
+   "链接": "https://benebellwen.com/wp-content/uploads/2014/06/alan-leo-the-horoscope-in-detail.pdf",
+   "白话": "利思考、学习以及与人交流。",
+   "重话": false
+  },
+  {
+   "星": "水星",
+   "宫": 4,
+   "原文": "Not a strong position for ☿, but is good for proprietors of schools or places where tuition, literary or clerical work is carried on, registry offices, land agents, newspaper offices, publishers. Many changes of residence.",
+   "出处": "Alan Leo、H. S. Green《The Horoscope in Detail》(1906, 第2版) ch. V, Mercury / House 4",
+   "链接": "https://benebellwen.com/wp-content/uploads/2014/06/alan-leo-the-horoscope-in-detail.pdf",
+   "白话": "水星在此不强，但有利办学、房产经纪和出版等工作，也提到多次搬家。",
+   "重话": false
+  },
+  {
+   "星": "水星",
+   "宫": 5,
+   "原文": "Refines the pleasures and makes them more of the mind than the senses; is good for occupations connected with entertainments, theatres, singing, schools. If well aspected by ♃ or ♄ good for speculative financial operations.",
+   "出处": "Alan Leo、H. S. Green《The Horoscope in Detail》(1906, 第2版) ch. V, Mercury / House 5",
+   "链接": "https://benebellwen.com/wp-content/uploads/2014/06/alan-leo-the-horoscope-in-detail.pdf",
+   "白话": "偏爱动脑的娱乐，原书另列木星或土星相位良好的条件。",
+   "重话": false
+  },
+  {
+   "星": "水星",
+   "宫": 6,
+   "原文": "Succeeds better as servant than as master in ☿ matters; gain by ☿ occupations of a subordinate character, or carried on for others, and, if well aspected, considerable success through them. If afflicted, overwork or study may upset the health. Travel for health.",
+   "出处": "Alan Leo、H. S. Green《The Horoscope in Detail》(1906, 第2版) ch. V, Mercury / House 6",
+   "链接": "https://benebellwen.com/wp-content/uploads/2014/06/alan-leo-the-horoscope-in-detail.pdf",
+   "白话": "受雇从事水星相关工作较顺，受克时过度劳心可能影响健康。",
+   "重话": false
+  },
+  {
+   "星": "水星",
+   "宫": 7,
+   "原文": "Good for carrying on ☿ pursuits in partnership or association with others; may marry a ☿ person, or a cousin or an employee; the marriage will be of the mind rather than the emotions. If afflicted, quarrelling, bickering, worries, litigation, disputes.",
+   "出处": "Alan Leo、H. S. Green《The Horoscope in Detail》(1906, 第2版) ch. V, Mercury / House 7",
+   "链接": "https://benebellwen.com/wp-content/uploads/2014/06/alan-leo-the-horoscope-in-detail.pdf",
+   "白话": "适合合伙开展水星相关事务，受克时易争吵或诉讼。",
+   "重话": false
+  },
+  {
+   "星": "水星",
+   "宫": 8,
+   "原文": "Death of a brother, sister, cousin, servant, employee, fellow-worker, fellow-student, grief through it, and possible gain or loss according to aspect. A journey on account of a death. If afflicted, death away from home or when travelling; nervous troubles; partner’s health suffers.",
+   "出处": "Alan Leo、H. S. Green《The Horoscope in Detail》(1906, 第2版) ch. V, Mercury / House 8",
+   "链接": "https://benebellwen.com/wp-content/uploads/2014/06/alan-leo-the-horoscope-in-detail.pdf",
+   "白话": "原书提到亲属或雇员死亡，受克时另有客死异乡、伴侣健康受损等重断。",
+   "重话": true
+  },
+  {
+   "星": "水星",
+   "宫": 9,
+   "原文": "Mental activity, suitability for higher kinds of education, religious, literary, legal, scientific; likelihood of writing, public speaking or publishing, but it sometimes gives an involved and ponderous style, not clear and definite. Promotes travelling. Good for employments involving travelling.",
+   "出处": "Alan Leo、H. S. Green《The Horoscope in Detail》(1906, 第2版) ch. V, Mercury / House 9",
+   "链接": "https://benebellwen.com/wp-content/uploads/2014/06/alan-leo-the-horoscope-in-detail.pdf",
+   "白话": "思维活跃，适合高层次学习和需要旅行的工作。",
+   "重话": false
+  },
+  {
+   "星": "水星",
+   "宫": 10,
+   "原文": "Gain by any ☿ occupation; good for trade, good memory and mental ability; public speaking; good for public servants or those holding responsible posts under superiors. A subtle and resourceful mind.",
+   "出处": "Alan Leo、H. S. Green《The Horoscope in Detail》(1906, 第2版) ch. V, Mercury / House 10",
+   "链接": "https://benebellwen.com/wp-content/uploads/2014/06/alan-leo-the-horoscope-in-detail.pdf",
+   "白话": "利经商及水星相关职业，处事灵活。",
+   "重话": false
+  },
+  {
+   "星": "水星",
+   "宫": 11,
+   "原文": "Friends among ☿ people, scholars, writers, etc. If afflicted by ♃ or ♄, financial loss through them; by ♂, quarrels or slander, etc. Good for joining societies. If well aspected, gain by ☿ occupations and the help of friends.",
+   "出处": "Alan Leo、H. S. Green《The Horoscope in Detail》(1906, 第2版) ch. V, Mercury / House 11",
+   "链接": "https://benebellwen.com/wp-content/uploads/2014/06/alan-leo-the-horoscope-in-detail.pdf",
+   "白话": "相位好时可得朋友帮助，受木土克时有损失之说，受火星克时易起争执。",
+   "重话": false
+  },
+  {
+   "星": "水星",
+   "宫": 12,
+   "原文": "The mind scatters, worries, and is lost in little details, is inexact and diffuse; or, there may be good mental ability but lack of opportunity for practical use. If afflicted, loss, slander, libel, through brethren or servants; danger of prosecution. Trouble through travelling. Success in a quiet way through literary work.",
+   "出处": "Alan Leo、H. S. Green《The Horoscope in Detail》(1906, 第2版) ch. V, Mercury / House 12",
+   "链接": "https://benebellwen.com/wp-content/uploads/2014/06/alan-leo-the-horoscope-in-detail.pdf",
+   "白话": "容易分心忧虑，受克时有诉讼风险，安静写作也可能有成。",
+   "重话": true
+  },
+  {
+   "星": "金星",
+   "宫": 1,
+   "原文": "When rising, the stature is often somewhat shorter than the average, a plump figure, round cheeks, with good complexion, plentiful hair, smiling face, and musical voice; disposition, good-natured, cheerful, friendly; fond of company and enjoyment, and showing most of the previously mentioned qualities, according to sign and aspect.",
+   "出处": "Alan Leo、H. S. Green《The Horoscope in Detail》(1906, 第2版) ch. V, Venus / When rising",
+   "链接": "https://benebellwen.com/wp-content/uploads/2014/06/alan-leo-the-horoscope-in-detail.pdf",
+   "白话": "金星升起时，原书写性情和善开朗、喜欢交际，仍需看星座和相位。",
+   "重话": false
+  },
+  {
+   "星": "金星",
+   "宫": 2,
+   "原文": "Good for money matters; gain through marriage, partnership, or any ♀ occupation. Native succeeds by “luck,” and by gaining the goodwill of others. Money spent on amusements, dress, ornaments, pleasures, persons beloved, etc. A good aspect from Saturn is fortunate; it gives prudence and financial ability.",
+   "出处": "Alan Leo、H. S. Green《The Horoscope in Detail》(1906, 第2版) ch. V, Venus / House 2",
+   "链接": "https://benebellwen.com/wp-content/uploads/2014/06/alan-leo-the-horoscope-in-detail.pdf",
+   "白话": "利财务，婚姻或合作可带来收益。",
+   "重话": false
+  },
+  {
+   "星": "金星",
+   "宫": 3,
+   "原文": "Good for education, travelling, and the goodwill of brethren; some taste for literature, music, painting, etc. Gain from any of these sources.",
+   "出处": "Alan Leo、H. S. Green《The Horoscope in Detail》(1906, 第2版) ch. V, Venus / House 3",
+   "链接": "https://benebellwen.com/wp-content/uploads/2014/06/alan-leo-the-horoscope-in-detail.pdf",
+   "白话": "利学习、出行以及与亲人的关系。",
+   "重话": false
+  },
+  {
+   "星": "金星",
+   "宫": 4,
+   "原文": "Domestic happiness; gain through parents, houses, or property; peaceful end to life.",
+   "出处": "Alan Leo、H. S. Green《The Horoscope in Detail》(1906, 第2版) ch. V, Venus / House 4",
+   "链接": "https://benebellwen.com/wp-content/uploads/2014/06/alan-leo-the-horoscope-in-detail.pdf",
+   "白话": "家庭生活和睦，可能从父母或房产获益，另涉及生命终局。",
+   "重话": true
+  },
+  {
+   "星": "金星",
+   "宫": 5,
+   "原文": "Good for pleasure, amusements, social intercourse, children, friendship and love; good-natured, kind-hearted. Gain through theatres, concerts, singing, painting, music, children, schools, or speculation if ♀ is well aspected.",
+   "出处": "Alan Leo、H. S. Green《The Horoscope in Detail》(1906, 第2版) ch. V, Venus / House 5",
+   "链接": "https://benebellwen.com/wp-content/uploads/2014/06/alan-leo-the-horoscope-in-detail.pdf",
+   "白话": "利娱乐和社交，原书对投机另有相位条件。",
+   "重话": false
+  },
+  {
+   "星": "金星",
+   "宫": 6,
+   "原文": "Good for success in employment under others; good-will of servants. Good for health if well aspected. But ♀ is not very strong here.",
+   "出处": "Alan Leo、H. S. Green《The Horoscope in Detail》(1906, 第2版) ch. V, Venus / House 6",
+   "链接": "https://benebellwen.com/wp-content/uploads/2014/06/alan-leo-the-horoscope-in-detail.pdf",
+   "白话": "利受雇工作，相位好时也利健康，但金星在此并不强。",
+   "重话": false
+  },
+  {
+   "星": "金星",
+   "宫": 7,
+   "原文": "Good for marriage, partnership, friends, popularity; gain by these.",
+   "出处": "Alan Leo、H. S. Green《The Horoscope in Detail》(1906, 第2版) ch. V, Venus / House 7",
+   "链接": "https://benebellwen.com/wp-content/uploads/2014/06/alan-leo-the-horoscope-in-detail.pdf",
+   "白话": "婚姻、合伙、友谊及人缘可带来帮助。",
+   "重话": false
+  },
+  {
+   "星": "金星",
+   "宫": 8,
+   "原文": "Gain by legacy; money by marriage or partnership. If much afflicted, death of marriage partner; disappointment in love; separation. This is not a strong position for ♀.",
+   "出处": "Alan Leo、H. S. Green《The Horoscope in Detail》(1906, 第2版) ch. V, Venus / House 8",
+   "链接": "https://benebellwen.com/wp-content/uploads/2014/06/alan-leo-the-horoscope-in-detail.pdf",
+   "白话": "或得遗赠或因婚姻合作获益，严重受克时有丧偶重断。",
+   "重话": true
+  },
+  {
+   "星": "金星",
+   "宫": 9,
+   "原文": "Improves the mind; inclines to religion, charity, generosity, also to good taste and love of beauty, art, music, the drama, etc. Pleasure or gain by travelling or by an occupation connected with the Church or a religious movement. May marry abroad.",
+   "出处": "Alan Leo、H. S. Green《The Horoscope in Detail》(1906, 第2版) ch. V, Venus / House 9",
+   "链接": "https://benebellwen.com/wp-content/uploads/2014/06/alan-leo-the-horoscope-in-detail.pdf",
+   "白话": "偏爱宗教和慈善，也可能在国外结婚。",
+   "重话": false
+  },
+  {
+   "星": "金星",
+   "宫": 10,
+   "原文": "Popularity; many acquaintances; favour of superiors and responsible persons; fortunate for the parents and home life, and for the occupations of ♀ and those of the sign occupied. Likely to marry well. Gain through parents.",
+   "出处": "Alan Leo、H. S. Green《The Horoscope in Detail》(1906, 第2版) ch. V, Venus / House 10",
+   "链接": "https://benebellwen.com/wp-content/uploads/2014/06/alan-leo-the-horoscope-in-detail.pdf",
+   "白话": "易获欢迎和上级赏识，也可能从父母处获益。",
+   "重话": false
+  },
+  {
+   "星": "金星",
+   "宫": 11,
+   "原文": "Many friends; pleasure and gain through them; social success and popularity.",
+   "出处": "Alan Leo、H. S. Green《The Horoscope in Detail》(1906, 第2版) ch. V, Venus / House 11",
+   "链接": "https://benebellwen.com/wp-content/uploads/2014/06/alan-leo-the-horoscope-in-detail.pdf",
+   "白话": "朋友多，能从交往中获得乐趣和帮助。",
+   "重话": false
+  },
+  {
+   "星": "金星",
+   "宫": 12,
+   "原文": "Gain by an obscure or plebeian occupation; charitable, and may gain by charity. Clandestine love-affairs. Will probably marry beneath own station. If much afflicted, possible separation after marriage, or unfortunate love-affairs.",
+   "出处": "Alan Leo、H. S. Green《The Horoscope in Detail》(1906, 第2版) ch. V, Venus / House 12",
+   "链接": "https://benebellwen.com/wp-content/uploads/2014/06/alan-leo-the-horoscope-in-detail.pdf",
+   "白话": "低调工作或慈善可能带来收益，严重受克时感情易受挫。",
+   "重话": false
+  },
+  {
+   "星": "火星",
+   "宫": 1,
+   "原文": "When rising, ♂ gives middle stature, lean and muscular body, red or light hair, sometimes curling, fresh to ruddy complexion, hazel eyes, aquiline nose. Disposition courageous, enterprising, combative, rash, self-confident, quick to resent slights, disobedient, resenting restrictions or control, hasty, and proud; good practical executive ability; rapid worker. It is the planet of both birth and death; in the undeveloped man it stands for passion and desire; in the more highly evolved, for the will.",
+   "出处": "Alan Leo、H. S. Green《The Horoscope in Detail》(1906, 第2版) ch. V, Mars / When rising",
+   "链接": "https://benebellwen.com/wp-content/uploads/2014/06/alan-leo-the-horoscope-in-detail.pdf",
+   "白话": "火星升起时，原书写敢做、行动快，也容易冲动好争，并涉及生死。",
+   "重话": true
+  },
+  {
+   "星": "火星",
+   "宫": 2,
+   "原文": "Money earned by own work. Good for money by marriage, legacy, or the ♂ occupations. Extravagance, or heavy losses, if afflicted. If well aspected, good worker and earner. Expenditure heavy in any case.",
+   "出处": "Alan Leo、H. S. Green《The Horoscope in Detail》(1906, 第2版) ch. V, Mars / House 2",
+   "链接": "https://benebellwen.com/wp-content/uploads/2014/06/alan-leo-the-horoscope-in-detail.pdf",
+   "白话": "靠工作赚钱，开支也大，受克时可能损失较多。",
+   "重话": false
+  },
+  {
+   "星": "火星",
+   "宫": 3,
+   "原文": "Disputes with brethren; quarrels through letters or writings; quick and prompt in speech; mentally combative; danger from travelling. Executive power in literary or educational directions.",
+   "出处": "Alan Leo、H. S. Green《The Horoscope in Detail》(1906, 第2版) ch. V, Mars / House 3",
+   "链接": "https://benebellwen.com/wp-content/uploads/2014/06/alan-leo-the-horoscope-in-detail.pdf",
+   "白话": "手足或书信往来易起争执，另提出行风险。",
+   "重话": false
+  },
+  {
+   "星": "火星",
+   "宫": 4,
+   "原文": "Inharmony in the home life; early death of a parent; fires or accidents in the dwelling place; an unruly nature; worry in old age; death, possibly sudden or from a ♂ disease; bad for digestion; loss through houses or land, (but possible gain if ♂ is strong by sign and well aspected).",
+   "出处": "Alan Leo、H. S. Green《The Horoscope in Detail》(1906, 第2版) ch. V, Mars / House 4",
+   "链接": "https://benebellwen.com/wp-content/uploads/2014/06/alan-leo-the-horoscope-in-detail.pdf",
+   "白话": "原书提到家宅事故和父母早亡，火星在星座中强且相位好时也可能有收益。",
+   "重话": true
+  },
+  {
+   "星": "火星",
+   "宫": 5,
+   "原文": "Vexations through children; death of one of them; rash love-affairs; too much indulgence in pleasure and amusements, (but possible gain if dignified and well aspected); in a woman's horoscope danger at child-birth: ♂ is fairly strong in this house.",
+   "出处": "Alan Leo、H. S. Green《The Horoscope in Detail》(1906, 第2版) ch. V, Mars / House 5",
+   "链接": "https://benebellwen.com/wp-content/uploads/2014/06/alan-leo-the-horoscope-in-detail.pdf",
+   "白话": "原书有子女死亡和分娩危险等重断，得势且相位好时也提到可能获益。",
+   "重话": true
+  },
+  {
+   "星": "火星",
+   "宫": 6,
+   "原文": "Disputes and loss through servants; if dignified, may work hard and earn much through occupations of the sign. If afflicted, inflammation or accidents to part of body signified by sign.",
+   "出处": "Alan Leo、H. S. Green《The Horoscope in Detail》(1906, 第2版) ch. V, Mars / House 6",
+   "链接": "https://benebellwen.com/wp-content/uploads/2014/06/alan-leo-the-horoscope-in-detail.pdf",
+   "白话": "雇佣关系易有争执，得势时勤劳能获益，受克时另有伤病说法。",
+   "重话": true
+  },
+  {
+   "星": "火星",
+   "宫": 7,
+   "原文": "Impetuous in love; an early and possibly rash love-affair or marriage. If free from affliction and strong, may marry a ♂ person; gain by marriage. If much afflicted, disputes, incompatibility of temper, separation, or death of marriage partner. Incurs opposition and criticism frequently, and is apt to run unnecessarily a-tilt at others.",
+   "出处": "Alan Leo、H. S. Green《The Horoscope in Detail》(1906, 第2版) ch. V, Mars / House 7",
+   "链接": "https://benebellwen.com/wp-content/uploads/2014/06/alan-leo-the-horoscope-in-detail.pdf",
+   "白话": "恋爱易冲动，强而未受克时婚姻可带来收益，严重受克时有分离或丧偶重断。",
+   "重话": true
+  },
+  {
+   "星": "火星",
+   "宫": 8,
+   "原文": "If well-aspected and strong, money by legacy, marriage, or partnership. If afflicted, loss of a legacy, extravagant partner, danger of sudden or violent death.",
+   "出处": "Alan Leo、H. S. Green《The Horoscope in Detail》(1906, 第2版) ch. V, Mars / House 8",
+   "链接": "https://benebellwen.com/wp-content/uploads/2014/06/alan-leo-the-horoscope-in-detail.pdf",
+   "白话": "强且相位好时或因遗赠、婚姻及合作获益，受克时有遗赠损失或暴亡重断。",
+   "重话": true
+  },
+  {
+   "星": "火星",
+   "宫": 9,
+   "原文": "If strong, enterprising and zealous in religion, successful in law, active in defence of rights, somewhat contentious. If afflicted, litigation, disputes, danger from travelling, changes of religion, indifference or scepticism; disagreement with relatives, or their death.",
+   "出处": "Alan Leo、H. S. Green《The Horoscope in Detail》(1906, 第2版) ch. V, Mars / House 9",
+   "链接": "https://benebellwen.com/wp-content/uploads/2014/06/alan-leo-the-horoscope-in-detail.pdf",
+   "白话": "强时热心宗教等事务，原书也提出行风险和亲属死亡。",
+   "重话": true
+  },
+  {
+   "星": "火星",
+   "宫": 10,
+   "原文": "Good for occupations of the planet; death of father or disagreement with him; if well aspected, possible legacy from father. Ambition, pride, masterfulness; independence, contention, opposition: ♂ is strong here. If afflicted, enmity of superiors and authorities, and loss in the occupation.",
+   "出处": "Alan Leo、H. S. Green《The Horoscope in Detail》(1906, 第2版) ch. V, Mars / House 10",
+   "链接": "https://benebellwen.com/wp-content/uploads/2014/06/alan-leo-the-horoscope-in-detail.pdf",
+   "白话": "相位好时或得父亲遗产，受克时事业可能受损，原书也提到父亲死亡或父子不和。",
+   "重话": true
+  },
+  {
+   "星": "火星",
+   "宫": 11,
+   "原文": "Disagreements with friends and acquaintances, social unpopularity. Death of friends or alienation from them.",
+   "出处": "Alan Leo、H. S. Green《The Horoscope in Detail》(1906, 第2版) ch. V, Mars / House 11",
+   "链接": "https://benebellwen.com/wp-content/uploads/2014/06/alan-leo-the-horoscope-in-detail.pdf",
+   "白话": "与朋友可能不和，原书还提到疏远或朋友死亡。",
+   "重话": true
+  },
+  {
+   "星": "火星",
+   "宫": 12,
+   "原文": "Secret enemies; lack of openness and candour; treachery of acquaintances; danger of prosecution; disagreement with servants or subordinates; slanders or scandals; death in seclusion or restraint, or from native’s own action indirectly. Loss of reputation. Self-undoing.",
+   "出处": "Alan Leo、H. S. Green《The Horoscope in Detail》(1906, 第2版) ch. V, Mars / House 12",
+   "链接": "https://benebellwen.com/wp-content/uploads/2014/06/alan-leo-the-horoscope-in-detail.pdf",
+   "白话": "原书提到暗敌、诉讼风险、名誉受损和死亡。",
+   "重话": true
+  },
+  {
+   "星": "木星",
+   "宫": 1,
+   "原文": "When rising, it gives a tall stature, well developed figure, plump, (sometimes inclining to stoutness in middle life), oval face, high forehead, brown eyes and brown or chestnut hair, the latter plentiful; good looking and often dignified. Disposition humane, generous, philanthropic, just, merciful, honourable, wise, religious, manly.",
+   "出处": "Alan Leo、H. S. Green《The Horoscope in Detail》(1906, 第2版) ch. V, Jupiter / When rising",
+   "链接": "https://benebellwen.com/wp-content/uploads/2014/06/alan-leo-the-horoscope-in-detail.pdf",
+   "白话": "木星升起时，原书写身材高大、为人宽厚正直。",
+   "重话": false
+  },
+  {
+   "星": "木星",
+   "宫": 2,
+   "原文": "Very fortunate for money, property, increase of substance. Gain through ♃ occupations and through the houses ruled.",
+   "出处": "Alan Leo、H. S. Green《The Horoscope in Detail》(1906, 第2版) ch. V, Jupiter / House 2",
+   "链接": "https://benebellwen.com/wp-content/uploads/2014/06/alan-leo-the-horoscope-in-detail.pdf",
+   "白话": "原书认为有利钱财、产业与收入增长。",
+   "重话": false
+  },
+  {
+   "星": "木星",
+   "宫": 3,
+   "原文": "Refinement of mind; good will of brethren; benefits through education, literature, travelling; gain through any matter ruled by third house.",
+   "出处": "Alan Leo、H. S. Green《The Horoscope in Detail》(1906, 第2版) ch. V, Jupiter / House 3",
+   "链接": "https://benebellwen.com/wp-content/uploads/2014/06/alan-leo-the-horoscope-in-detail.pdf",
+   "白话": "思考细致，容易得到手足善意和帮助。",
+   "重话": false
+  },
+  {
+   "星": "木星",
+   "宫": 4,
+   "原文": "Good-will of parents; inheritance from them; domestic comfort; gain through land or houses; happiness and success at the close of life.",
+   "出处": "Alan Leo、H. S. Green《The Horoscope in Detail》(1906, 第2版) ch. V, Jupiter / House 4",
+   "链接": "https://benebellwen.com/wp-content/uploads/2014/06/alan-leo-the-horoscope-in-detail.pdf",
+   "白话": "父母关系融洽，可能得继承，晚年较顺。",
+   "重话": false
+  },
+  {
+   "星": "木星",
+   "宫": 5,
+   "原文": "Increases the number of the children, and is fortunate for them; social success; good will of acquaintances and friends; gain through speculation, amusements, and occupations of this house.",
+   "出处": "Alan Leo、H. S. Green《The Horoscope in Detail》(1906, 第2版) ch. V, Jupiter / House 5",
+   "链接": "https://benebellwen.com/wp-content/uploads/2014/06/alan-leo-the-horoscope-in-detail.pdf",
+   "白话": "原书认为有利子女和第五宫相关活动。",
+   "重话": false
+  },
+  {
+   "星": "木星",
+   "宫": 6,
+   "原文": "The planet is not very strong here. If free from affliction, benefits through employees; native himself makes a faithful employee or manager. Good for health, and for the occupations of this house. If much afflicted, the liver or digestion is disturbed, and there may be treachery through servants.",
+   "出处": "Alan Leo、H. S. Green《The Horoscope in Detail》(1906, 第2版) ch. V, Jupiter / House 6",
+   "链接": "https://benebellwen.com/wp-content/uploads/2014/06/alan-leo-the-horoscope-in-detail.pdf",
+   "白话": "未受克时雇佣关系有益，严重受克时提到消化问题和遭背叛。",
+   "重话": false
+  },
+  {
+   "星": "木星",
+   "宫": 7,
+   "原文": "Gain and success through the marriage or business partner. Fortunate for co-operation with others; brings friends and popularity. Any afflicting planet brings trouble into the marriage, etc., according to its nature.",
+   "出处": "Alan Leo、H. S. Green《The Horoscope in Detail》(1906, 第2版) ch. V, Jupiter / House 7",
+   "链接": "https://benebellwen.com/wp-content/uploads/2014/06/alan-leo-the-horoscope-in-detail.pdf",
+   "白话": "利婚姻与合伙，遇克时困难随施克星而异。",
+   "重话": false
+  },
+  {
+   "星": "木星",
+   "宫": 8,
+   "原文": "Money by marriage, partnership, legacy, and the occupations of the sign and house. If much afflicted, may indicate the disease that causes death.",
+   "出处": "Alan Leo、H. S. Green《The Horoscope in Detail》(1906, 第2版) ch. V, Jupiter / House 8",
+   "链接": "https://benebellwen.com/wp-content/uploads/2014/06/alan-leo-the-horoscope-in-detail.pdf",
+   "白话": "可能从婚姻、合作和遗产中获益，严重受克时原书另提致死疾病。",
+   "重话": true
+  },
+  {
+   "星": "木星",
+   "宫": 9,
+   "原文": "Good for the religious side of the nature. Benefits from religion, philosophy, law, voyaging. Sometimes attracts to mysticism, occultism, or gives dreams, visions, etc.",
+   "出处": "Alan Leo、H. S. Green《The Horoscope in Detail》(1906, 第2版) ch. V, Jupiter / House 9",
+   "链接": "https://benebellwen.com/wp-content/uploads/2014/06/alan-leo-the-horoscope-in-detail.pdf",
+   "白话": "偏向宗教兴趣，另提梦境和异象。",
+   "重话": false
+  },
+  {
+   "星": "木星",
+   "宫": 10,
+   "原文": "Gain by the father and through the occupation: honour, credit, rise in life; favour of superiors; public appointments, dignities; general esteem and good-will.",
+   "出处": "Alan Leo、H. S. Green《The Horoscope in Detail》(1906, 第2版) ch. V, Jupiter / House 10",
+   "链接": "https://benebellwen.com/wp-content/uploads/2014/06/alan-leo-the-horoscope-in-detail.pdf",
+   "白话": "父亲或职业可带来助力，易获尊重。",
+   "重话": false
+  },
+  {
+   "星": "木星",
+   "宫": 11,
+   "原文": "Many friends of good position; pleasure and gain through them; love of social life; social popularity and credit.",
+   "出处": "Alan Leo、H. S. Green《The Horoscope in Detail》(1906, 第2版) ch. V, Jupiter / House 11",
+   "链接": "https://benebellwen.com/wp-content/uploads/2014/06/alan-leo-the-horoscope-in-detail.pdf",
+   "白话": "能结识有地位的朋友，得到乐趣和帮助。",
+   "重话": false
+  },
+  {
+   "星": "木星",
+   "宫": 12,
+   "原文": "Sympathy, benevolence; charity, given or received; success in a quiet way; enemies become friends; native is willing to help others, and is helped himself.",
+   "出处": "Alan Leo、H. S. Green《The Horoscope in Detail》(1906, 第2版) ch. V, Jupiter / House 12",
+   "链接": "https://benebellwen.com/wp-content/uploads/2014/06/alan-leo-the-horoscope-in-detail.pdf",
+   "白话": "有同情心，既帮助别人也能得到帮助。",
+   "重话": false
+  },
+  {
+   "星": "土星",
+   "宫": 1,
+   "原文": "When rising, it gives small or middle stature, pale complexion, dark hair, small dark eyes, thin beard, broad shoulders, bad gait, short or ill-formed legs. Disposition, serious, sometimes reserved, sober, steady, patient, enduring, slow but persistent and unchanging, cautious; fond of money and property and desirous of acquiring them; sometimes cold, selfish, and unsociable, but if well placed, prudent, a faithful friend or servant, and a capable master. It is best in ♎, ♐, ♌, and ♒.",
+   "出处": "Alan Leo、H. S. Green《The Horoscope in Detail》(1906, 第2版) ch. V, Saturn / When rising",
+   "链接": "https://benebellwen.com/wp-content/uploads/2014/06/alan-leo-the-horoscope-in-detail.pdf",
+   "白话": "土星升起时原书写谨慎、耐心，位置好时忠诚能干，另有腿部形态的描述。",
+   "重话": true
+  },
+  {
+   "星": "土星",
+   "宫": 2,
+   "原文": "If strong by sign or well aspected, thrift, economy, financial ability, prudent investments, gain by the father or employer; money comes slowly, much hard labour with poor results. Afflicted, heavy losses through bad investments, speculation, business.",
+   "出处": "Alan Leo、H. S. Green《The Horoscope in Detail》(1906, 第2版) ch. V, Saturn / House 2",
+   "链接": "https://benebellwen.com/wp-content/uploads/2014/06/alan-leo-the-horoscope-in-detail.pdf",
+   "白话": "强或相位好时能节俭理财，受克时投资和经营易有损失。",
+   "重话": false
+  },
+  {
+   "星": "土星",
+   "宫": 3,
+   "原文": "Is apt to hinder education in youth, causing misfortune, dullness, or sloth, but is much better in later life; mind thoughtful; ability for serious subjects; coldness between brethren; trouble or loss by journeys. If strong and well aspected, gain through things of this house.",
+   "出处": "Alan Leo、H. S. Green《The Horoscope in Detail》(1906, 第2版) ch. V, Saturn / House 3",
+   "链接": "https://benebellwen.com/wp-content/uploads/2014/06/alan-leo-the-horoscope-in-detail.pdf",
+   "白话": "早年学习可能受阻，后来改善，强且相位好时也能获益。",
+   "重话": false
+  },
+  {
+   "星": "土星",
+   "宫": 4,
+   "原文": "Bad for domestic affairs and the father, his death or separation. Not good for business or worldly standing; likelihood of loss. If strong and well aspected, gain through land or houses: ♄ is not strong here.",
+   "出处": "Alan Leo、H. S. Green《The Horoscope in Detail》(1906, 第2版) ch. V, Saturn / House 4",
+   "链接": "https://benebellwen.com/wp-content/uploads/2014/06/alan-leo-the-horoscope-in-detail.pdf",
+   "白话": "原书提到父亲去世或分离，强且相位好时也可能从土地房屋获益。",
+   "重话": true
+  },
+  {
+   "星": "土星",
+   "宫": 5,
+   "原文": "Few or no children, (unless in a fruitful sign or in good aspect to a fruitful planet); sorrow through them; trouble through a love affair, and through amusements, pleasure, society; loss by speculation. If strong and well aspected, there may be more good than evil.",
+   "出处": "Alan Leo、H. S. Green《The Horoscope in Detail》(1906, 第2版) ch. V, Saturn / House 5",
+   "链接": "https://benebellwen.com/wp-content/uploads/2014/06/alan-leo-the-horoscope-in-detail.pdf",
+   "白话": "恋爱、子女或投机可能带来困扰，强且相位好时也可能利多于弊。",
+   "重话": true
+  },
+  {
+   "星": "土星",
+   "宫": 6,
+   "原文": "Disturbs digestion, liver, and health. Disagreement with servants, loss through them. If well aspected, success as manager, superintendent, or in official appointment under a superior.",
+   "出处": "Alan Leo、H. S. Green《The Horoscope in Detail》(1906, 第2版) ch. V, Saturn / House 6",
+   "链接": "https://benebellwen.com/wp-content/uploads/2014/06/alan-leo-the-horoscope-in-detail.pdf",
+   "白话": "消化和雇佣关系可能不顺，相位好时管理工作有利。",
+   "重话": false
+  },
+  {
+   "星": "土星",
+   "宫": 7,
+   "原文": "Delays marriage until twenty-eight or after; but if well aspected indicates a faithful husband or wife of a thoughtful ♄ type, probably older than native or in a better position, who may gain by the marriage or partnership; it sometimes indicates marriage to a widow or widower. If much afflicted, incompatibility with or loss of partner according to the afflicting planet.",
+   "出处": "Alan Leo、H. S. Green《The Horoscope in Detail》(1906, 第2版) ch. V, Saturn / House 7",
+   "链接": "https://benebellwen.com/wp-content/uploads/2014/06/alan-leo-the-horoscope-in-detail.pdf",
+   "白话": "原书写晚婚，相位好时伴侣可靠，严重受克时有失去伴侣之说。",
+   "重话": true
+  },
+  {
+   "星": "土星",
+   "宫": 8,
+   "原文": "Unless well aspected, no gain through marriage or business partner or by legacy; a slow and lingering death; credit or repute is in danger. Death of father. If well aspected, however, gain through hard work; and if hyleg is strong, death in old age. Loss of favour of employer or superiors.",
+   "出处": "Alan Leo、H. S. Green《The Horoscope in Detail》(1906, 第2版) ch. V, Saturn / House 8",
+   "链接": "https://benebellwen.com/wp-content/uploads/2014/06/alan-leo-the-horoscope-in-detail.pdf",
+   "白话": "相位不佳时婚姻收益有限，另有死亡和名誉受损的重断。",
+   "重话": true
+  },
+  {
+   "星": "土星",
+   "宫": 9,
+   "原文": "The mind is serious and thoughtful in reference to religion, philosophy, and law; but if afflicted native neglects religion or holds gloomy or peculiar beliefs; there will be trouble through voyages, foreign countries, and law.",
+   "出处": "Alan Leo、H. S. Green《The Horoscope in Detail》(1906, 第2版) ch. V, Saturn / House 9",
+   "链接": "https://benebellwen.com/wp-content/uploads/2014/06/alan-leo-the-horoscope-in-detail.pdf",
+   "白话": "对宗教、哲学和法律思考认真，受克时远行与法律事务易有麻烦。",
+   "重话": false
+  },
+  {
+   "星": "土星",
+   "宫": 10,
+   "原文": "If well placed and aspected, rise in life, ambition, strength of will, hard work, gain of power or wealth. If afflicted, ultimate downfall, reputation in danger, loss of popularity and wealth, death of the father, a hard struggle. Sign and aspects are very important here; it is a very critical position.",
+   "出处": "Alan Leo、H. S. Green《The Horoscope in Detail》(1906, 第2版) ch. V, Saturn / House 10",
+   "链接": "https://benebellwen.com/wp-content/uploads/2014/06/alan-leo-the-horoscope-in-detail.pdf",
+   "白话": "位置和相位好时靠努力上升，受克时原书另提失势及父亲死亡。",
+   "重话": true
+  },
+  {
+   "星": "土星",
+   "宫": 11,
+   "原文": "Few friends; but if ♄ is well aspected, faithful ones; they will be serious, older, wealthier, and in more prominent positions than the native. If afflicted, loss, trouble, scandal, enmity, etc., (according to nature of affliction) arising out of friendships.",
+   "出处": "Alan Leo、H. S. Green《The Horoscope in Detail》(1906, 第2版) ch. V, Saturn / House 11",
+   "链接": "https://benebellwen.com/wp-content/uploads/2014/06/alan-leo-the-horoscope-in-detail.pdf",
+   "白话": "朋友少，相位好时友情可靠，也有因交友受困的说法。",
+   "重话": false
+  },
+  {
+   "星": "土星",
+   "宫": 12,
+   "原文": "Reputation and public standing in danger; if afflicted, loss of substance, prosecution, imprisonment, deceitful friends, treachery. If well placed, success in seclusion, or in a quiet or laborious occupation.",
+   "出处": "Alan Leo、H. S. Green《The Horoscope in Detail》(1906, 第2版) ch. V, Saturn / House 12",
+   "链接": "https://benebellwen.com/wp-content/uploads/2014/06/alan-leo-the-horoscope-in-detail.pdf",
+   "白话": "受克时有名誉受损或监禁重断，位置好时可在安静或辛劳的工作中有成。",
+   "重话": true
+  }
+ ],
+ "星座": [
+  {
+   "星": "太阳",
+   "座": "白羊座",
+   "原文": "the primary characteristics of the Sun in this sign are force and energy",
+   "出处": "Alan Leo《Astrology for All》(1899) ch. XVIII, The Sun in Aries",
+   "链接": "https://iapsop.com/ssoc/1899__leo___astrology_for_all.pdf",
+   "白话": "原书强调白羊座太阳的力量和干劲。",
+   "重话": false
+  },
+  {
+   "星": "太阳",
+   "座": "金牛座",
+   "原文": "The Sun in Taurus will make the individual character behind each lunar expression more firm, plodding, enduring and determined, but there will be a tendency to move slower and act more cautiously, quietly and practically than when the Sun was in Aries.",
+   "出处": "Alan Leo《Astrology for All》(1899) ch. XVIII, The Sun in Taurus",
+   "链接": "https://iapsop.com/ssoc/1899__leo___astrology_for_all.pdf",
+   "白话": "原书形容其做事坚定持久，比白羊更慢、更谨慎务实。",
+   "重话": false
+  },
+  {
+   "星": "太阳",
+   "座": "双子座",
+   "原文": "The Sun in Gemini as the motive force behind the lunar expressions will give a dualistic, restless and irritable tendency, with the desires always running on intellectual lines.",
+   "出处": "Alan Leo《Astrology for All》(1899) ch. XVIII, The Sun in Gemini",
+   "链接": "https://iapsop.com/ssoc/1899__leo___astrology_for_all.pdf",
+   "白话": "原书形容其性情有两面，容易躁动，兴趣偏向思考。",
+   "重话": false
+  },
+  {
+   "星": "太阳",
+   "座": "巨蟹座",
+   "原文": "It makes the individual character exceedingly sensitive, impressionable, and highly emotional, often lacking in self-reliance",
+   "出处": "Alan Leo《Astrology for All》(1899) ch. XVIII, The Sun in Cancer",
+   "链接": "https://iapsop.com/ssoc/1899__leo___astrology_for_all.pdf",
+   "白话": "原书形容其敏感、易受影响、感情强烈，常缺少自信。",
+   "重话": false
+  },
+  {
+   "星": "太阳",
+   "座": "狮子座",
+   "原文": "The Sun in Leo gives a good moral nature; it makes the individuality very sincere and ardent in all matters of affection, firm, self-reliant, sincere, magnanimous, noble-minded",
+   "出处": "Alan Leo《Astrology for All》(1899) ch. XVIII, The Sun in Leo",
+   "链接": "https://iapsop.com/ssoc/1899__leo___astrology_for_all.pdf",
+   "白话": "原书形容其重感情、真诚热烈，也坚定独立、宽宏大度。",
+   "重话": false
+  },
+  {
+   "星": "太阳",
+   "座": "处女座",
+   "原文": "This gives a practical individuality and a discriminative nature.",
+   "出处": "Alan Leo《Astrology for All》(1899) ch. XVIII, The Sun in Virgo",
+   "链接": "https://iapsop.com/ssoc/1899__leo___astrology_for_all.pdf",
+   "白话": "原书形容其务实，善于分辨。",
+   "重话": false
+  },
+  {
+   "星": "太阳",
+   "座": "天秤座",
+   "原文": "This gives a very harmonious individuality",
+   "出处": "Alan Leo《Astrology for All》(1899) ch. XVIII, The Sun in Libra",
+   "链接": "https://iapsop.com/ssoc/1899__leo___astrology_for_all.pdf",
+   "白话": "原书形容其性情和谐。",
+   "重话": false
+  },
+  {
+   "星": "太阳",
+   "座": "天蝎座",
+   "原文": "The Sun in the sign Scorpio gives a very firm, determined, and reserved individuality, with inclination to be very dignified, secretive, and full of desire.",
+   "出处": "Alan Leo《Astrology for All》(1899) ch. XVIII, The Sun in Scorpio",
+   "链接": "https://iapsop.com/ssoc/1899__leo___astrology_for_all.pdf",
+   "白话": "原书形容其坚定内敛，重尊严、保守秘密，愿望强烈。",
+   "重话": false
+  },
+  {
+   "星": "太阳",
+   "座": "射手座",
+   "原文": "The Sun in the sign Sagittarius inclines the individual towards science, philosophy and religion. It gives much activity, and a restless spirit, but also one who is frank, honest, sincere, loyal, and a lover of liberty.",
+   "出处": "Alan Leo《Astrology for All》(1899) ch. XVIII, The Sun in Sagittarius",
+   "链接": "https://iapsop.com/ssoc/1899__leo___astrology_for_all.pdf",
+   "白话": "原书形容其对科学、哲学和宗教有兴趣，活跃坦诚，喜爱自由。",
+   "重话": false
+  },
+  {
+   "星": "太阳",
+   "座": "摩羯座",
+   "原文": "keen love of justice and a desire to attain to the highest position possible.",
+   "出处": "Alan Leo《Astrology for All》(1899) ch. XVIII, The Sun in Capricorn",
+   "链接": "https://iapsop.com/ssoc/1899__leo___astrology_for_all.pdf",
+   "白话": "原书形容其重视公正，希望争取尽可能高的地位。",
+   "重话": false
+  },
+  {
+   "星": "太阳",
+   "座": "水瓶座",
+   "原文": "The Sun in Aquarius gives a very refined individuality, loving everything of a humanitarian nature, very faithful, sincere, humane and just",
+   "出处": "Alan Leo《Astrology for All》(1899) ch. XVIII, The Sun in Aquarius",
+   "链接": "https://iapsop.com/ssoc/1899__leo___astrology_for_all.pdf",
+   "白话": "原书形容其关心人道事务，忠诚、真挚而公正。",
+   "重话": false
+  },
+  {
+   "星": "太阳",
+   "座": "双鱼座",
+   "原文": "emotional and receptive, meditative and imitative.",
+   "出处": "Alan Leo《Astrology for All》(1899) ch. XVIII, The Sun in Pisces",
+   "链接": "https://iapsop.com/ssoc/1899__leo___astrology_for_all.pdf",
+   "白话": "原书形容其感情丰富、乐于接受影响，喜欢沉思和模仿。",
+   "重话": false
+  },
+  {
+   "星": "月球",
+   "座": "白羊座",
+   "原文": "Insists on having his own way; disobedient to superiors ; independent and self-reliant.",
+   "出处": "Alan Leo《Astrology for All》(1899) ch. XVII, The Moon in Aries",
+   "链接": "https://iapsop.com/ssoc/1899__leo___astrology_for_all.pdf",
+   "白话": "原书形容其坚持自己的做法，不愿听命于上级，独立自主。",
+   "重话": false
+  },
+  {
+   "星": "月球",
+   "座": "金牛座",
+   "原文": "The personality is quiet and unimpulsive; persistent, determined, and not to be thwarted in his aims.",
+   "出处": "Alan Leo《Astrology for All》(1899) ch. XVII, The Moon in Taurus",
+   "链接": "https://iapsop.com/ssoc/1899__leo___astrology_for_all.pdf",
+   "白话": "原书形容其安静少冲动，认定目标便坚持到底。",
+   "重话": false
+  },
+  {
+   "星": "月球",
+   "座": "双子座",
+   "原文": "This lunar position strengthens the intellect, and makes the native a lover of books, of study, of scientific and literary pursuits",
+   "出处": "Alan Leo《Astrology for All》(1899) ch. XVII, The Moon in Gemini",
+   "链接": "https://iapsop.com/ssoc/1899__leo___astrology_for_all.pdf",
+   "白话": "原书形容其喜欢读书学习，对科学和文学有兴趣。",
+   "重话": false
+  },
+  {
+   "星": "月球",
+   "座": "巨蟹座",
+   "原文": "This indicates a personality fond of ease and comfort, homely in his habits",
+   "出处": "Alan Leo《Astrology for All》(1899) ch. XVII, The Moon in Cancer",
+   "链接": "https://iapsop.com/ssoc/1899__leo___astrology_for_all.pdf",
+   "白话": "原书形容其喜欢舒适安逸，生活习惯偏居家。",
+   "重话": false
+  },
+  {
+   "星": "月球",
+   "座": "狮子座",
+   "原文": "He is ambitious, desirous of occupying a prominent place, and does not hesitate to come before the public.",
+   "出处": "Alan Leo《Astrology for All》(1899) ch. XVII, The Moon in Leo",
+   "链接": "https://iapsop.com/ssoc/1899__leo___astrology_for_all.pdf",
+   "白话": "原书形容其有抱负，希望担任显要角色，不怕公开露面。",
+   "重话": false
+  },
+  {
+   "星": "月球",
+   "座": "处女座",
+   "原文": "he has a good memory and learns easily.",
+   "出处": "Alan Leo《Astrology for All》(1899) ch. XVII, The Moon in Virgo",
+   "链接": "https://iapsop.com/ssoc/1899__leo___astrology_for_all.pdf",
+   "白话": "原书形容其记性好，学东西快。",
+   "重话": false
+  },
+  {
+   "星": "月球",
+   "座": "天秤座",
+   "原文": "This position favours general popularity. It gives fondness for music, poetry, and the fine arts generally, and much ability in this direction.",
+   "出处": "Alan Leo《Astrology for All》(1899) ch. XVII, The Moon in Libra",
+   "链接": "https://iapsop.com/ssoc/1899__leo___astrology_for_all.pdf",
+   "白话": "原书形容其容易受欢迎，喜爱音乐、诗歌和美术，也有这方面的才能。",
+   "重话": false
+  },
+  {
+   "星": "月球",
+   "座": "天蝎座",
+   "原文": "This lunar position makes the native very firm and determined, self-reliant, and assured",
+   "出处": "Alan Leo《Astrology for All》(1899) ch. XVII, The Moon in Scorpio",
+   "链接": "https://iapsop.com/ssoc/1899__leo___astrology_for_all.pdf",
+   "白话": "原书形容其意志坚定，独立自信。",
+   "重话": false
+  },
+  {
+   "星": "月球",
+   "座": "射手座",
+   "原文": "This position gives a quick, restless and unsettled manner, either to the body or mind ; the native is active in body and fond of physical exercise",
+   "出处": "Alan Leo《Astrology for All》(1899) ch. XVII, The Moon in Sagittarius",
+   "链接": "https://iapsop.com/ssoc/1899__leo___astrology_for_all.pdf",
+   "白话": "原书形容其身心活跃，难以安静，喜欢运动。",
+   "重话": false
+  },
+  {
+   "星": "月球",
+   "座": "摩羯座",
+   "原文": "The native is somewhat fond of show, is rather selfish, careful with money matters, calculating and cautious",
+   "出处": "Alan Leo《Astrology for All》(1899) ch. XVII, The Moon in Capricorn",
+   "链接": "https://iapsop.com/ssoc/1899__leo___astrology_for_all.pdf",
+   "白话": "原书形容其有些爱表现、偏重自身利益，用钱谨慎，做事多盘算。",
+   "重话": false
+  },
+  {
+   "星": "月球",
+   "座": "水瓶座",
+   "原文": "This lunar position gives some inclination for astrology, fortune telling, dreaming, visions, mediumship, mysticism, and the occult generally.",
+   "出处": "Alan Leo《Astrology for All》(1899) ch. XVII, The Moon in Aquarius",
+   "链接": "https://iapsop.com/ssoc/1899__leo___astrology_for_all.pdf",
+   "白话": "原书形容其对占星、梦境和神秘事物有兴趣。",
+   "重话": false
+  },
+  {
+   "星": "月球",
+   "座": "双鱼座",
+   "原文": "The native is quiet, retiring, and easy-going, is restless and fond of variety, easily changes his mind",
+   "出处": "Alan Leo《Astrology for All》(1899) ch. XVII, The Moon in Pisces",
+   "链接": "https://iapsop.com/ssoc/1899__leo___astrology_for_all.pdf",
+   "白话": "原书形容其安静随和，也喜欢变化，容易改变想法。",
+   "重话": false
+  },
+  {
+   "星": "上升",
+   "座": "白羊座",
+   "原文": "courage, energy, impulse, ambition, pride, combativeness, activity, ardour.",
+   "出处": "Alan Leo、H. S. Green《The Horoscope in Detail》(1906, 第2版) ch. IV, Rising Signs, Aries",
+   "链接": "https://benebellwen.com/wp-content/uploads/2014/06/alan-leo-the-horoscope-in-detail.pdf",
+   "白话": "原书形容其勇敢有干劲，也好胜、易冲动。",
+   "重话": false
+  },
+  {
+   "星": "上升",
+   "座": "金牛座",
+   "原文": "constant, persevering, conservative, obstinate; sociable, affectionate",
+   "出处": "Alan Leo、H. S. Green《The Horoscope in Detail》(1906, 第2版) ch. IV, Rising Signs, Taurus",
+   "链接": "https://benebellwen.com/wp-content/uploads/2014/06/alan-leo-the-horoscope-in-detail.pdf",
+   "白话": "原书形容其坚持、保守，有时固执，也爱交际、重感情。",
+   "重话": false
+  },
+  {
+   "星": "上升",
+   "座": "双子座",
+   "原文": "quick at learning; fond of reading and writing",
+   "出处": "Alan Leo、H. S. Green《The Horoscope in Detail》(1906, 第2版) ch. IV, Rising Signs, Gemini",
+   "链接": "https://benebellwen.com/wp-content/uploads/2014/06/alan-leo-the-horoscope-in-detail.pdf",
+   "白话": "原书形容其学得快，爱读写。",
+   "重话": false
+  },
+  {
+   "星": "上升",
+   "座": "巨蟹座",
+   "原文": "travelling; sympathetic, and attached to relatives and the home life",
+   "出处": "Alan Leo、H. S. Green《The Horoscope in Detail》(1906, 第2版) ch. IV, Rising Signs, Cancer",
+   "链接": "https://benebellwen.com/wp-content/uploads/2014/06/alan-leo-the-horoscope-in-detail.pdf",
+   "白话": "原书形容其有同情心，依恋亲人和家庭生活。",
+   "重话": false
+  },
+  {
+   "星": "上升",
+   "座": "狮子座",
+   "原文": "self-confident, ambitious, proud, fond of power and distinction, generous, candid, honourable",
+   "出处": "Alan Leo、H. S. Green《The Horoscope in Detail》(1906, 第2版) ch. IV, Rising Signs, Leo",
+   "链接": "https://benebellwen.com/wp-content/uploads/2014/06/alan-leo-the-horoscope-in-detail.pdf",
+   "白话": "原书形容其自信、有抱负，喜欢权力和荣誉，也慷慨坦率。",
+   "重话": false
+  },
+  {
+   "星": "上升",
+   "座": "处女座",
+   "原文": "good mental abilities, ingenious, active mind, apt at learning, sympathetic, quiet, retiring, methodical",
+   "出处": "Alan Leo、H. S. Green《The Horoscope in Detail》(1906, 第2版) ch. IV, Rising Signs, Virgo",
+   "链接": "https://benebellwen.com/wp-content/uploads/2014/06/alan-leo-the-horoscope-in-detail.pdf",
+   "白话": "原书形容其头脑灵活，善于学习，安静而有条理。",
+   "重话": false
+  },
+  {
+   "星": "上升",
+   "座": "天秤座",
+   "原文": "Fond of company and amusements; good-natured, humane; affectionate, but changeable.",
+   "出处": "Alan Leo、H. S. Green《The Horoscope in Detail》(1906, 第2版) ch. IV, Rising Signs, Libra",
+   "链接": "https://benebellwen.com/wp-content/uploads/2014/06/alan-leo-the-horoscope-in-detail.pdf",
+   "白话": "原书形容其爱交际和娱乐，待人友好，感情易变。",
+   "重话": false
+  },
+  {
+   "星": "上升",
+   "座": "天蝎座",
+   "原文": "self-reliance, courage, energy, endurance, determination, obstinacy, strong likes and dislikes",
+   "出处": "Alan Leo、H. S. Green《The Horoscope in Detail》(1906, 第2版) ch. IV, Rising Signs, Scorpio",
+   "链接": "https://benebellwen.com/wp-content/uploads/2014/06/alan-leo-the-horoscope-in-detail.pdf",
+   "白话": "原书形容其独立勇敢、有耐力，也固执、好恶分明。",
+   "重话": false
+  },
+  {
+   "星": "上升",
+   "座": "射手座",
+   "原文": "generous, good-hearted, cheerful, charitable, impulsive, active, enterprising, humane, just, truthful",
+   "出处": "Alan Leo、H. S. Green《The Horoscope in Detail》(1906, 第2版) ch. IV, Rising Signs, Sagittarius",
+   "链接": "https://benebellwen.com/wp-content/uploads/2014/06/alan-leo-the-horoscope-in-detail.pdf",
+   "白话": "原书形容其开朗热心、慷慨坦诚，积极进取也容易冲动。",
+   "重话": false
+  },
+  {
+   "星": "上升",
+   "座": "摩羯座",
+   "原文": "self-possessed and self-controlled, patient, persistent, persevering, steady, just, economical, reserved",
+   "出处": "Alan Leo、H. S. Green《The Horoscope in Detail》(1906, 第2版) ch. IV, Rising Signs, Capricorn",
+   "链接": "https://benebellwen.com/wp-content/uploads/2014/06/alan-leo-the-horoscope-in-detail.pdf",
+   "白话": "原书形容其自制、耐心、稳定、节俭而内敛。",
+   "重话": false
+  },
+  {
+   "星": "上升",
+   "座": "水瓶座",
+   "原文": "good intellectual and practical abilities; good disposition; patient and self-controlled, quiet",
+   "出处": "Alan Leo、H. S. Green《The Horoscope in Detail》(1906, 第2版) ch. IV, Rising Signs, Aquarius",
+   "链接": "https://benebellwen.com/wp-content/uploads/2014/06/alan-leo-the-horoscope-in-detail.pdf",
+   "白话": "原书形容其思考和实务能力都不错，性情温和，有耐心和自制力。",
+   "重话": false
+  },
+  {
+   "星": "上升",
+   "座": "双鱼座",
+   "原文": "easy-going, good-natured, indolent, uncertain, changeful, emotional, charitable, affectionate",
+   "出处": "Alan Leo、H. S. Green《The Horoscope in Detail》(1906, 第2版) ch. IV, Rising Signs, Pisces",
+   "链接": "https://benebellwen.com/wp-content/uploads/2014/06/alan-leo-the-horoscope-in-detail.pdf",
+   "白话": "原书形容其随和重感情，有同情心，也可能懒散多变。",
+   "重话": false
+  }
+ ]
+}
