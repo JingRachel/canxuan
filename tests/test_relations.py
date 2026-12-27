@@ -39,7 +39,10 @@ class Relations(unittest.TestCase):
 
     def test_bazi_report(self):
         text = bazi_relations.compute(dict(local='2001-01-20T08:30', zone='Asia/Shanghai', gender='女', years=[2027, 2030]))
-        for part in ('配偶宫', '配偶星', '大运按', '不是预测'):
+        self.assertNotIn('配偶星', text)
+        self.assertIn('配偶星', bazi_relations.compute(dict(local='2001-01-20T08:30', zone='Asia/Shanghai', gender='女',
+                                                         years=[2027, 2030], 传统性别看法=True)))
+        for part in ('配偶宫', '（财）', '（官杀）', '大运按', '不是预测'):
             self.assertIn(part, text)
 
 

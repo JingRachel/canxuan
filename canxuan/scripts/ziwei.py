@@ -198,7 +198,7 @@ def compute(local=None,zone=None,fold=None,date=None,gender=None,years=None,long
                     row['运限']=periods(row,gender,years)
                 if basis:
                     row['时间口径']=basis
-                row['解读']=ziwei_reading.read(row,gender)
+                row['解读']=ziwei_reading.read(row)
                 if '运限' in row:
                     row['运限解读']=ziwei_reading.period_reading(row,row['运限'])
                 if day_shift:

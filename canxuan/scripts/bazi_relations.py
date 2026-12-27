@@ -51,7 +51,7 @@ def direction(year_stem, gender):
     return '顺' if (STEMS.index(year_stem) % 2 == 0) == (gender == '男') else '逆'
 
 
-def render(pillars, gender, years):
+def render(pillars, gender, years, traditional=False):
     day_stem, day_branch = pillars['日柱']
     hidden = '、'.join(f"{s}（{relation(day_stem, s)['十神']}）" for s in HIDDEN[day_branch])
     lines = [f"四柱：{' '.join(pillars.values())}", '', '### 配偶宫（日支）', '',
@@ -65,26 +65,30 @@ def render(pillars, gender, years):
         if value[1] == CLASH[day_branch]:
             touched.append(f'与{position}{value[1]}相冲')
     lines.append('- 原局里' + ('、'.join(touched) if touched else '日支没有被合或冲') + '。')
-    if gender:
-        where = [f'{p}天干{v[0]}' for p, v in pillars.items() if p != '日柱' and relation(day_stem, v[0])['十神'] in SPOUSE[gender]]
-        where += [f'{p}支藏{s}' for p, v in pillars.items() for s in HIDDEN[v[1]] if relation(day_stem, s)['十神'] in SPOUSE[gender]]
-        lines.append(f"- 配偶星（传统以{'、'.join(SPOUSE[gender])}看）：" + ('、'.join(where) if where else '原局未见') + '。')
-        lines.append(f"- 大运按{direction(pillars['年柱'][0], gender)}排。")
-    else:
-        lines.append('- 没有性别，不看配偶星，大运顺逆两种并列。')
+    def placed(gods):
+        where = [f'{p}天干{v[0]}' for p, v in pillars.items() if p != '日柱' and relation(day_stem, v[0])['十神'] in gods]
+        where += [f'{p}支藏{s}' for p, v in pillars.items() for s in HIDDEN[v[1]] if relation(day_stem, s)['十神'] in gods]
+        return '、'.join(where) if where else '原局未见'
+
+    # Gender sets the direction of 大运 only. The old 男看财、女看官杀 reading is used when asked for.
+    lines.append(f"- 关系里主动打理的一面（财）：{placed(('正财', '偏财'))}。")
+    lines.append(f"- 关系里对自己有要求的一面（官杀）：{placed(('正官', '七杀'))}。")
+    if traditional and gender:
+        lines.append(f"- 配偶星（传统分男女，以{'、'.join(SPOUSE[gender])}看）：{placed(SPOUSE[gender])}。")
+    lines.append(f"- 大运按{direction(pillars['年柱'][0], gender)}排。" if gender else '- 没有性别，大运顺逆两种并列。')
     lines.append('- 这些只描述盘面，不能说明有没有对象、对方是什么人。')
-    total = [signals(pillars, gender, y) for y in range(years[0], years[0] + 12)]
+    total = [signals(pillars, gender if traditional else None, y) for y in range(years[0], years[0] + 12)]
     lines += ['', '### 哪些年份有信号', '',
               f"从 {years[0]} 年起的 12 年里有 {sum(bool(s['信号']) for s in total)} 年至少出现一种信号，单有信号说明不了什么。", '']
     for year in range(years[0], years[1] + 1):
-        s = signals(pillars, gender, year)
+        s = signals(pillars, gender if traditional else None, year)
         lines.append(f"- {year}（{s['干支']}）：结缘类信号：{'、'.join(s['信号']) or '无'}"
                      + (f"。另有变动标记：{'、'.join(s['磕绊'])}" if s['磕绊'] else ''))
     return '\n'.join(lines)
 
 
 def compute(payload):
-    if not isinstance(payload, dict) or set(payload) - {'local', 'zone', 'fold', 'gender', 'years'}:
+    if not isinstance(payload, dict) or set(payload) - {'local', 'zone', 'fold', 'gender', 'years', '传统性别看法'}:
         raise ValueError()
     years, gender = payload.get('years'), payload.get('gender')
     if gender not in (None, '男', '女'):
@@ -96,7 +100,7 @@ def compute(payload):
     parts = []
     for row in result['候选']:
         pillars = {p: row['四柱'][p]['干支'] for p in ('年柱', '月柱', '日柱', '时柱') if p in row['四柱']}
-        parts.append(render(pillars, gender, years))
+        parts.append(render(pillars, gender, years, payload.get('传统性别看法') is True))
     head = '## 八字感情与婚期（传统信号，不是预测）\n\n年份按立春换年理解。'
     return '\n\n'.join([head] + parts)
 
