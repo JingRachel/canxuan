@@ -88,7 +88,9 @@ def by_time(local, zone, fold=None, number=None):
         first = (number - 1) % 8 + 1
         upper, lower = TRIGRAMS[first - 1], TRIGRAMS[(hour - 1) % 8]
         moving = (first + hour - 1) % 6 + 1
-        note = f'报数 {number} 作上卦，{B[hour - 1]}时（{hour}）作下卦，动爻按卦数加时数。大于 8 的数先除八取余，书里这一步有两读。'
+        note = f'报数 {number} 作上卦，{B[hour - 1]}时（{hour}）作下卦，动爻按卦数加时数。大于 8 的数先除八取余。'
+        if number > 8:
+            note += f'另一种读法动爻用原数加时数，会是第 {(number + hour - 1) % 6 + 1} 爻。'
     return upper, lower, moving, note, day.getMonthZhiExact() if hasattr(day, 'getMonthZhiExact') else day.getMonthZhi()
 
 
@@ -127,7 +129,8 @@ def compute(method=None, local=None, zone=None, fold=None, upper=None, lower=Non
 
 
 def render(out):
-    name = lambda g: f"{IMAGES[g['上']]}{IMAGES[g['下']]}{g['名']}（上{g['上']}下{g['下']}）"
+    name = lambda g: (f"{g['名']}为{IMAGES[g['上']]}" if g['上'] == g['下']
+                      else f"{IMAGES[g['上']]}{IMAGES[g['下']]}{g['名']}") + f"（上{g['上']}下{g['下']}）"
     main, after = out['本卦'], out['变卦']
     lines = ['# 梅花易数（试验版）', '', out['起卦'], '',
              f"- 本卦：{name(main)}——现在的局面", f"- 互卦：{name(out['互卦'])}——中间的过程",
