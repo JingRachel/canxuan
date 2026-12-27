@@ -2,12 +2,13 @@
 import json
 import sys
 from datetime import datetime, timedelta, timezone
+from importlib.metadata import version
 
 import planets
 import solar_clocks
 from calendar_core import TimeInputError, instant, resolve_zone
 from input_guard import unique_pairs
-from pillars import BRANCHES as B
+from pillars import BRANCHES as B, STEMS
 
 # 《元史》卷五十四「黄道宿度」, 古度 (365.2575 to the circle), counted from 箕.
 WIDTHS = (('箕', 9.59), ('斗', 23.47), ('牛', 6.90), ('女', 11.12), ('虚', 9.0075), ('危', 15.95),
@@ -32,6 +33,14 @@ MANSION_RULERS = {**{s: '木' for s in '角斗奎井'}, **{s: '金' for s in '�
 ORDER = ('太阳', '月球', '水星', '金星', '火星', '木星', '土星', '紫气', '月孛', '罗睺', '计都')
 SHOWN = dict(太阳='日', 月球='月')
 FRAMES = ('授时', '回归')
+# 《张果星宗》二「天干化曜星例」: each year stem starts one step further round the same ring.
+CHANGE_NAMES = '天禄 天暗 天福 天耗 天荫 天贵 天刑 天印 天囚 天权'.split()
+CHANGE_RING = '火星 月孛 木星 金星 土星 月球 水星 紫气 计都 罗睺'.split()
+# Same book, 「变曜」: what each one is said to govern.
+CHANGE_PALACES = '官禄 相貌 财帛 兄弟 妻妾 男女 奴仆 田宅 疾厄 命'.split()
+# 《张果星宗》三「定行限度法」, after the 命 palace; 命 itself lasts until the starting age.
+LIMITS = (('相貌', 10), ('福德', 11), ('官禄', 15), ('迁移', 8), ('疾厄', 7), ('妻妾', 11),
+          ('奴仆', 4.5), ('男女', 4.5), ('田宅', 4.5), ('兄弟', 5), ('财帛', 5))
 
 
 def mansion_start(name):
@@ -111,6 +120,29 @@ def life_degree(sun, sun_sign, life_sign, jd, frame):
     return found
 
 
+def changes(year_stem):
+    start = STEMS.index(year_stem)
+    return [dict(名=name, 星=CHANGE_RING[(start + i) % 10], 管=CHANGE_PALACES[i])
+            for i, name in enumerate(CHANGE_NAMES)]
+
+
+def limits(inside):
+    """大限 in 虚岁. 《星学大成》三: 11 岁起, one year later for every 3 度 the life degree is into its palace."""
+    first = min(11 + int(inside // 3), 20)
+    out, age = [dict(宫='命', 从=1, 到=first)], first
+    for name, length in LIMITS:
+        out.append(dict(宫=name, 从=age, 到=age + length))
+        age += length
+    return out
+
+
+def yearly(life, birth_branch, year):
+    """小限: put the birth-year branch on 命 and count backwards to the year's branch."""
+    branch = B[(year - 1984) % 12]
+    where = B[(B.index(life) - (B.index(branch) - B.index(birth_branch))) % 12]
+    return dict(年=year, 太岁=branch, 支=where)
+
+
 def nodes(jd):
     """Mean ascending node and mean apogee of the Moon, tropical degrees of date."""
     t = (jd - 2451545.0) / 36525
@@ -149,12 +181,17 @@ def chart(utc, hour_branch, frame='授时'):
     for body in bodies.values():
         body['事宫'] = houses[body['宫']]
     degree = life_degree(to_ancient(longitudes['太阳'], jd), sun['宫'], B[life], jd, frame)
-    return dict(时支=hour_branch, 取法=frame, 命宫=B[life], 命主=RULERS[B[life]], 身宫=moon['宫'],
+    start, _ = palace_span(sun['宫'], jd, frame)
+    inside = (to_ancient(longitudes['太阳'], jd) - start) % CIRCLE
+    return dict(时支=hour_branch, 取法=frame, 命度入宫=round(inside, 2), 命宫=B[life], 命主=RULERS[B[life]], 身宫=moon['宫'],
                 身宫主=RULERS[moon['宫']], 身度主=MANSION_RULERS[moon['宿']], 命度=degree,
                 十二宫={name: branch for branch, name in houses.items()}, 星=bodies)
 
 
-def compute(local=None, zone=None, fold=None, longitude_east=None, frame='授时'):
+def compute(local=None, zone=None, fold=None, longitude_east=None, frame='授时', years=None):
+    if years is not None and (type(years) != list or not 1 <= len(years) <= 12
+                              or any(type(y) != int or not 1900 <= y <= 2099 for y in years)):
+        raise TimeInputError('years 要给 1 到 12 个年份（1900–2099）。')
     utc = instant(local, zone, fold)
     wall = utc.astimezone(resolve_zone(zone))
     clock, note = wall, '时辰按钟表时间定；给出生地东经可改按太阳时。'
@@ -166,6 +203,19 @@ def compute(local=None, zone=None, fold=None, longitude_east=None, frame='授时
     hour = lambda t: B[(t.hour + 1) // 2 % 12]
     out = chart(utc, hour(clock), frame)
     out['时间说明'] = note
+    if version('lunar_python') != '1.5.0':
+        raise ImportError()
+    from lunar_python import Solar
+    born = Solar.fromYmd(wall.year, wall.month, wall.day).getLunar()
+    out['农历年'] = born.getYearInGanZhi()
+    out['化曜'] = changes(born.getYearGan())
+    out['大限'] = limits(out['命度入宫'])
+    for period in out['大限']:
+        period['年份起'] = born.getYear() + int(period['从']) - 1
+    if years:
+        branches = {branch: name for name, branch in out['十二宫'].items()}
+        rows = [yearly(out['命宫'], born.getYearZhi(), y) for y in years]
+        out['小限'] = [dict(row, 宫=branches[row['支']]) for row in rows]
     if hour(clock) != hour(wall):
         out['钟表时辰命宫'] = chart(utc, hour(wall), frame)['命宫']
     return out
@@ -192,6 +242,18 @@ def render(out):
             near.append(shown)
     if near:
         lines += ['', f"{'、'.join(near)}离宫界不到 1 度。本版宿度和实际恒星相比有不到 1 度的出入，换历元或宿表可能落到隔壁。"]
+    lines += ['', f"## 化曜（生年 {out['农历年']}）", '', '书里给每个出生年干配十颗星，各管一件事；这里只列对应关系。', '',
+              '|化曜|星|书里说管|所在|', '|---|---|---|---|']
+    for c in out['化曜']:
+        body = out['星'][c['星']]
+        lines.append(f"|{c['名']}|{SHOWN.get(c['星'], c['星'])}|{c['管']}|{body['事宫']}宫|")
+    lines += ['', '## 大限（虚岁）', '', '起限岁数按《星学大成》每三度一档推算；交限按整年近似，没有逐日推。', '',
+              '|走到|虚岁|约从哪年起|', '|---|---|---|']
+    for p in out['大限']:
+        lines.append(f"|{p['宫']}宫|{p['从']:g}–{p['到']:g}|{p['年份起']}|")
+    if '小限' in out:
+        lines += ['', '## 小限', '']
+        lines += [f"- {r['年']}（太岁{r['太岁']}）：{r['宫']}宫" for r in out['小限']]
     return '\n'.join(lines)
 
 

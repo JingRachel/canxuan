@@ -67,6 +67,19 @@ class QiZheng(unittest.TestCase):
         for name, star in (('角', 193.3), ('房', 232.4), ('斗', 269.9), ('奎', 2.4), ('井', 84.8)):
             self.assertLess(gap(qizheng.to_longitude(qizheng.mansion_start(name), jd), star), 1.5, name)
 
+    def test_changes_limits_and_yearly_palace(self):
+        first = {c['名']: c['星'] for c in qizheng.changes('甲')}
+        self.assertEqual((first['天禄'], first['天贵']), ('火星', '月球'))
+        self.assertEqual(qizheng.changes('乙')[0]['星'], '月孛')
+        self.assertEqual(qizheng.changes('癸')[0]['星'], '罗睺')
+        # 《星学大成》三: 子宫女二至女四起十一，女五至女七起十二.
+        self.assertEqual([qizheng.limits(x)[0]['到'] for x in (0, 2.9, 3, 5.9, 6, 29)], [11, 11, 12, 12, 13, 20])
+        periods = qizheng.limits(0)
+        self.assertEqual([p['宫'] for p in periods[:3]], ['命', '相貌', '福德'])
+        self.assertEqual(periods[-1]['到'], 11 + 85.5)
+        # 《张果星宗》一: 寅宫坐命, 子年生, 壬辰太岁 gives 戌.
+        self.assertEqual(qizheng.yearly('寅', '子', 2012)['支'], '戌')
+
     def test_report_gives_no_reading(self):
         text = qizheng.render(qizheng.compute('2001-01-20T08:30', 'Asia/Shanghai', longitude_east=104.07))
         for part in ('不带解读', '试验版', '紫气', '太阳时'):
