@@ -2,7 +2,9 @@
 
 stdin is one JSON object:
   {"method":"time","local":"2026-12-27T01:40","zone":"Asia/Shanghai"}
+  {"method":"number","number":7,"local":"2026-12-27T01:40","zone":"Asia/Shanghai"}
   {"method":"gua","upper":"兑","lower":"离","moving":1}
+"ask" may name a kind of question (求财, 出行 …) to quote the matching 体用 lines.
 --report prints Chinese Markdown; otherwise JSON.
 """
 import json
@@ -15,6 +17,12 @@ from input_guard import unique_pairs
 from pillars import BRANCHES as B
 
 GUA_FILE = Path(__file__).resolve().parent.parent / 'references' / 'zhouyi.json'
+TEXT_FILE = GUA_FILE.with_name('meihua.json')
+ASKS = ('人事', '家宅', '屋舍', '感情婚姻', '生产', '饮食', '求谋', '求名', '求财', '交易', '出行', '行人', '谒见', '失物',
+        '疾病', '官讼', '坟墓')
+# 卷一 lists 旺 and 衰 by season; 卷二 ties them to month branches.
+STRONG = dict(木='寅卯', 火='巳午', 金='申酉', 水='亥子', 土='辰戌丑未')
+WEAK = dict(土='寅卯', 金='巳午', 木='申酉', 火='亥子', 水='辰戌丑未')
 # 先天数 1–8, lines bottom to top.
 TRIGRAMS = '乾兑离震巽坎艮坤'
 LINES = dict(乾=(1, 1, 1), 兑=(1, 1, 0), 离=(1, 0, 1), 震=(1, 0, 0), 巽=(0, 1, 1), 坎=(0, 1, 0), 艮=(0, 0, 1), 坤=(0, 0, 0))
@@ -42,7 +50,10 @@ def hexagram(lines):
 def derive(upper, lower, moving):
     lines = LINES[lower] + LINES[upper]
     changed = tuple(bit ^ (i == moving - 1) for i, bit in enumerate(lines))
-    main, mutual, after = hexagram(lines), hexagram(lines[1:4] + lines[2:5]), hexagram(changed)
+    main, after = hexagram(lines), hexagram(changed)
+    # 「又云：乾坤無互，互其變卦」: the pure 乾 and 坤 take the 互 from the changed hexagram.
+    source = changed if len(set(lines)) == 1 else lines
+    mutual = hexagram(source[1:4] + source[2:5])
     # The trigram holding the moving line is 用, the still one is 体.
     in_lower = moving <= 3
     body, use = (upper, lower) if in_lower else (lower, upper)
@@ -52,8 +63,10 @@ def derive(upper, lower, moving):
                 体=body, 用=use, 生克=[dict(位=where, 卦=gua, 关系=relation(body, gua)) for where, gua in steps])
 
 
-def by_time(local, zone, fold=None):
-    """年支数+农历月+日 gives the upper trigram; add the hour number for the lower and the moving line."""
+def by_time(local, zone, fold=None, number=None):
+    """年支数+农历月+日 gives the upper trigram; add the hour number for the lower and the moving line.
+
+    With `number`: 「即以此數起作上卦，以時數配作下卦」, moving line from the trigram number plus the hour."""
     wall = instant(local, zone, fold).astimezone(resolve_zone(zone))
     if version('lunar_python') != '1.5.0':
         raise ImportError()
@@ -71,19 +84,46 @@ def by_time(local, zone, fold=None):
         note += '这是闰月，按本月的月数起卦。'
     if wall.hour == 23:
         note += '23 点已入子时，日子仍按公历当天算；按次日算会得到另一卦。'
-    return upper, lower, moving, note
+    if number is not None:
+        first = (number - 1) % 8 + 1
+        upper, lower = TRIGRAMS[first - 1], TRIGRAMS[(hour - 1) % 8]
+        moving = (first + hour - 1) % 6 + 1
+        note = f'报数 {number} 作上卦，{B[hour - 1]}时（{hour}）作下卦，动爻按卦数加时数。大于 8 的数先除八取余，书里这一步有两读。'
+    return upper, lower, moving, note, day.getMonthZhiExact() if hasattr(day, 'getMonthZhiExact') else day.getMonthZhi()
 
 
-def compute(method=None, local=None, zone=None, fold=None, upper=None, lower=None, moving=None):
-    if method == 'time' and upper is lower is moving is None:
-        upper, lower, moving, note = by_time(local, zone, fold)
-    elif method == 'gua' and local is zone is fold is None:
+def season(element, branch):
+    return '旺' if branch in STRONG[element] else '衰' if branch in WEAK[element] else '不旺不衰'
+
+
+def compute(method=None, local=None, zone=None, fold=None, upper=None, lower=None, moving=None, number=None,
+            ask=None):
+    if ask is not None and ask not in ASKS:
+        raise TimeInputError('ask 只认这些类别：' + '、'.join(ASKS) + '；对不上就不填。')
+    branch = None
+    if method == 'time' and upper is lower is moving is number is None:
+        upper, lower, moving, note, branch = by_time(local, zone, fold)
+    elif method == 'number' and upper is lower is moving is None:
+        if type(number) != int or not 1 <= number <= 10**9:
+            raise TimeInputError('number 填一个正整数。')
+        upper, lower, moving, note, branch = by_time(local, zone, fold, number)
+    elif method == 'gua' and local is zone is fold is number is None:
         if upper not in LINES or lower not in LINES or type(moving) != int or not 1 <= moving <= 6:
             raise TimeInputError('upper、lower 填八卦名（乾兑离震巽坎艮坤），moving 填 1–6。')
         note = '按给定的上下卦和动爻。'
     else:
-        raise TimeInputError('method 填 time（加 local、zone）或 gua（加 upper、lower、moving）。')
-    return dict(起卦=note, **derive(upper, lower, moving))
+        raise TimeInputError('method 填 time（local、zone）、number（再加 number）或 gua（upper、lower、moving）。')
+    out = dict(起卦=note, **derive(upper, lower, moving))
+    text = json.loads(TEXT_FILE.read_text(encoding='utf-8'))
+    found = dict(人事='人事').get(ask, ask)
+    wanted = ['体用总诀'] + ([found] if found else [])
+    out['断语'] = [dict(row, 位=step['位']) for step in out['生克'] for kind in wanted for row in text['体用']
+                 if row['类'] == kind and row['关系'].removeprefix('体用') == step['关系']]
+    if branch:
+        out['月支'] = branch
+        out['旺衰'] = {gua: season(ELEMENTS[gua], branch) for gua in [out['体']] + [s['卦'] for s in out['生克']]}
+        out['旺衰原文'] = f"{text['旺衰原文']}（{text['旺衰出处']}）"
+    return out
 
 
 def render(out):
@@ -100,6 +140,13 @@ def render(out):
               f"- {main['名']}卦辞：{main['卦辞']}", f"- {main['名']}大象：{main['大象']}",
               f"- 动爻：{out['动爻辞']}", f"- 变{after['名']}卦辞：{after['卦辞']}",
               f"- 互{out['互卦']['名']}卦辞：{out['互卦']['卦辞']}"]
+    if '旺衰' in out:
+        lines += ['', f"## 旺衰（月支{out['月支']}）", '', '、'.join(f'{g}{v}' for g, v in out['旺衰'].items()) + '。'
+                  f"体卦{out['体']}{out['旺衰'][out['体']]}。书里说体卦宜旺，克体的卦宜衰。"]
+    lines += ['', '## 断语', '', '《梅花易数》的旧说法，不是对结果的保证。']
+    for row in out['断语']:
+        say = '这句是旧时的重话，只照录' if row['重话'] else row['白话'].rstrip('。')
+        lines.append(f"- {row['位']}，{row['类']}：{say}（「{row['原文']}」{row['出处']}）")
     return '\n'.join(lines)
 
 

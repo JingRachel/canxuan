@@ -93,6 +93,19 @@ def around(chart, name):
     return rows
 
 
+def every_palace(chart):
+    """All twelve palaces read with their 三方四正 and each star's 庙旺, so none is left out."""
+    def shown(row):
+        branch = chart['十二宫'][row['宫']]['干支'][1]
+        stars = [graded(s, branch) for s in row['主星'] + row['辅星'] + row['煞星']] + row['四化']
+        return f"{row['宫']}（{'、'.join(stars) or '无星'}）"
+    out = []
+    for name in ORDER:
+        own, opposite_row, *trine = around(chart, name)
+        out.append(dict(宫=name, 本宫=shown(own), 对宫=shown(opposite_row), 三合=[shown(r) for r in trine]))
+    return out
+
+
 def main_stars(palaces, name):
     """An empty palace is read through the stars opposite, as is common practice."""
     if palaces[name]['主星']:
@@ -329,6 +342,7 @@ def read(chart, gender=None):
     out['四化'] = {name: [dict(化=k, 星=v['星'], 宫=v['宫'], 原文=CHANGES[k][0], 白话=CHANGES[k][1])
                         for k, v in table.items()] for name, table in chart['生年四化'].items()}
     out['三方四正'] = {'命宫': around(chart, '命'), '夫妻宫': around(chart, '夫妻')}
+    out['十二宫合看'] = every_palace(chart)
     views = [gender + '命'] if gender else ['男命', '女命']
     out['合参'] = {'命宫': combined(chart, '命', views), '夫妻宫': combined(chart, '夫妻', views)}
     out['三层'] = layers(palaces, gender)
@@ -368,6 +382,9 @@ def lines(reading, originals=False):
         out += ['', name + '：'] + [f"- {r['星']}化{r['化']}，落{r['宫']}宫。" + quoted(r['原文'], r['白话'], originals)
                                    for r in rows]
     out += [''] + around_lines(reading['三方四正'])
+    out += ['', '### 十二宫逐宫合看', '',
+            '每一宫都连同对宫和两个三合宫一起看；括号里是星和庙旺（庙最强，陷最弱，“不”是不得地），化字是生年四化。']
+    out += [f"- **{r['宫']}**：本宫 {r['本宫']}；对宫 {r['对宫']}；三合 {'、'.join(r['三合'])}" for r in reading['十二宫合看']]
     out += [''] + combined_lines(reading['合参'], originals)
     out += [''] + layer_lines(reading['三层'], originals)
     out += ['', '### 福德宫（问到整个人时看）', '', '宫位主题按通行理解，是本项目的解读。']

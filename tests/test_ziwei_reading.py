@@ -17,6 +17,13 @@ class Reading(unittest.TestCase):
                     for hour in BRANCHES:
                         yield chart(stem, month, day, hour)
 
+    def test_every_palace_is_read_with_its_surroundings(self):
+        import ziwei
+        chart = ziwei.compute('2001-09-03T13:20', 'Asia/Shanghai', gender='女')['候选'][0]
+        rows = ziwei_reading.every_palace(chart)
+        self.assertEqual([r['宫'] for r in rows], list(ziwei_reading.ORDER))
+        self.assertTrue(rows[0]['对宫'].startswith('迁移') and len(rows[0]['三合']) == 2)
+
     def test_every_chart_reads(self):
         seen, blank, pair = set(), 0, 0
         for c in self.charts():

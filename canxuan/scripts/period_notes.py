@@ -113,7 +113,7 @@ def lean(day, pillar, judgment):
     helpful, firm = found
     good = [family(day, pillar[0]) in helpful, family(day, MAIN[pillar[1]]) in helpful]
     text = '偏顺' if all(good) else '偏吃力' if not any(good) else ('干顺支紧' if good[0] else '支顺干紧')
-    return text if firm else text + '（强弱初判较弱）'
+    return text if firm else text + '（这个强弱判断本身把握小）'
 
 
 def schedule(cycles, pillars):

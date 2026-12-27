@@ -36,7 +36,7 @@ class Periods(unittest.TestCase):
         self.assertIsNone(period_notes.lean('己', '丙午', '分法判断'))
         self.assertEqual(period_notes.lean('己', '丙午', '偏弱'), '偏顺')
         self.assertEqual(period_notes.lean('己', '丙午', '偏强'), '偏吃力')
-        self.assertIn('较弱', period_notes.lean('己', '丙午', '先查生扶'))
+        self.assertIn('把握小', period_notes.lean('己', '丙午', '先查生扶'))
         self.assertEqual(period_notes.lean('己', '丙子', '偏弱'), '干顺支紧')
 
     def test_schedule_lists_eight_dated_steps(self):
